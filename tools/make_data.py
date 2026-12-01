@@ -577,7 +577,7 @@ def third_plus_13():
     return items
 
 
-def pack(para, level, kicker, title, standard, about, items, count=30, as_list=False):
+def pack(para, level, kicker, title, standard, about, items, count=30, as_list=False, brand="მათემატიკა · V კლასი"):
     if len(items) != count:
         raise SystemExit(f"{para} {level} has {len(items)} items")
     for i, item in enumerate(items, 1):
@@ -600,6 +600,7 @@ def pack(para, level, kicker, title, standard, about, items, count=30, as_list=F
         "about": about,
         "items": items,
         "list": as_list,
+        "brand": brand,
     }
 
 
@@ -626,6 +627,8 @@ def main():
         pack("13", "plus", "მესამე+", "ხარისხი და რიცხვების ჩაწერა", "მათ.V.1",
              "იგივე სახის სიაა, ოდნავ მეტი ნაბიჯით: ფრჩხილი, სამი ხარისხი და გრძელი რომაული.", third_plus_13(), 20, True),
     ]
+    from book2_sets import book2_packs
+    sets.extend(book2_packs(pack))
     checks = {
         ("10", "easy"): ["16", "24", "14", "42", "5", "8"],
         ("10", "hard"): ["10", "8", "42", "9", "5", "20", "8", "5", "11", "12", "5", "50", "7", "13"],

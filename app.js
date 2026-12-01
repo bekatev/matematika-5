@@ -38,7 +38,7 @@
   function sheet(set, item) {
     const head = el("header", { class: "head" }, [
       el("div", {}, [
-        el("p", { class: "brand", text: "მათემატიკა · V კლასი" }),
+        el("p", { class: "brand", text: set.brand || "მათემატიკა · V კლასი" }),
         el("p", { class: "para", text: "§" + set.para + ". " + set.title }),
       ]),
       el("p", { class: "num" }, [
@@ -95,20 +95,13 @@
     ]);
   }
 
-  function renderHome() {
-    document.title = "სავარჯიშოები · მათემატიკა, V კლასი";
-    const groups = [
-      { para: "10", standard: "მათ.V.6" },
-      { para: "11", standard: "მათ.V.5" },
-      { para: "12", standard: "მათ.V.6" },
-      { para: "13", standard: "მათ.V.1" },
-    ];
-    const cards = groups.map((group) => {
+  function cardsFor(groups) {
+    return groups.map((group) => {
       const easy = find(group.para, "easy");
       const hard = find(group.para, "hard");
       const lists = data.sets.filter((set) => set.para === group.para && set.list);
       return el("section", { class: "card" }, [
-        el("p", { class: "eyebrow", text: "I თავი · §" + group.para + " · " + group.standard }),
+        el("p", { class: "eyebrow", text: group.eyebrow }),
         el("h2", { text: easy.title }),
         el("p", { class: "about", text: easy.about }),
         levelRow(easy),
@@ -117,18 +110,43 @@
         gameRow(group.para),
       ]));
     });
+  }
+
+  function renderHome() {
+    document.title = "სავარჯიშოები · მათემატიკა";
+    const book1 = [
+      { para: "10", eyebrow: "I წიგნი · §10 · მათ.V.6" },
+      { para: "11", eyebrow: "I წიგნი · §11 · მათ.V.5" },
+      { para: "12", eyebrow: "I წიგნი · §12 · მათ.V.6" },
+      { para: "13", eyebrow: "I წიგნი · §13 · მათ.V.1" },
+    ];
+    const book2 = [
+      { para: "1", eyebrow: "II წიგნი · §1" },
+      { para: "2", eyebrow: "II წიგნი · §2" },
+      { para: "3", eyebrow: "II წიგნი · §3" },
+    ];
 
     app.replaceChildren(el("div", { class: "wrap" }, [
-      el("p", { class: "eyebrow", text: "მათემატიკა · V კლასი · 11–12 კვირა" }),
+      el("p", { class: "eyebrow", text: "მათემატიკა · I და II წიგნი" }),
       el("h1", { text: "სავარჯიშოები" }),
       el("p", { class: "lede", text: "თითო გვერდზე თითო სავარჯიშოა. ინსტრუქცია ერთი მოკლე წინადადებაა. ფურცელი საიტიდანვე იბეჭდება." }),
-      el("p", { class: "lede", text: "პირველ ფურცელზე მოსწავლე პირდაპირ აკეთებს ნაბიჯს. მეორეზე შედეგი უკვე წერია და რიცხვამდე ორი ან სამი ნაბიჯით უნდა დაბრუნდეს." }),
-      el("p", { class: "hint", text: "§10, §11, §12 და §13. პირველი და მეორე თითო გვერდზეა. §13-ზე ორი სიაა, თითო 20 ამოცანა. მესამე+ ოდნავ უფრო რთულია. სპრინტი 1 წუთსა და 30 წამში თავდება." }),
+      el("p", { class: "lede", text: "პირველ ფურცელზე მოსწავლე პირდაპირ აკეთებს ნაბიჯს. მეორეზე შედეგი უკვე წერია და რიცხვამდე ორი ან სამი ნაბიჯით უნდა დაბრუნდეს. რთული ამოცანები ორ სიადაა: მესამე და მესამე+." }),
+      el("h2", { text: "I წიგნი" }),
       el("p", { class: "hint" }, [
         "§13-ის პრეზენტაცია: ",
         el("a", { href: "prezentacia-13.html" }, ["ხარისხი და რიცხვების ჩაწერა"]),
       ]),
-      el("div", { class: "cards" }, cards),
+      el("div", { class: "cards" }, cardsFor(book1)),
+      el("h2", { text: "II წიგნი" }),
+      el("p", { class: "hint" }, [
+        "პრეზენტაციები: ",
+        el("a", { href: "prezentacia-II-1.html" }, ["§1 ჯერადი"]),
+        " · ",
+        el("a", { href: "prezentacia-II-2.html" }, ["§2 მარტივი"]),
+        " · ",
+        el("a", { href: "prezentacia-II-3.html" }, ["§3 წრეწირი"]),
+      ]),
+      el("div", { class: "cards" }, cardsFor(book2)),
     ]));
   }
 
@@ -175,7 +193,7 @@
   function listSheet(set) {
     const head = el("header", { class: "head" }, [
       el("div", {}, [
-        el("p", { class: "brand", text: "მათემატიკა · V კლასი" }),
+        el("p", { class: "brand", text: set.brand || "მათემატიკა · V კლასი" }),
         el("p", { class: "para", text: "§" + set.para + ". " + set.title }),
       ]),
       el("p", { class: "num" }, [set.kicker, el("b", { text: String(set.items.length) })]),
@@ -263,7 +281,7 @@
     document.title = "სავარჯიშოები";
     app.replaceChildren(el("div", { class: "wrap missing" }, [
       el("h1", { text: "ეს გვერდი ჯერ არ არის" }),
-      el("p", { class: "lede", text: "ამ ეტაპზე §10, §11 და §12 არის." }),
+      el("p", { class: "lede", text: "ეს გვერდი სავარჯიშოების სიაში არ არის." }),
       button("მთავარზე დაბრუნება", { class: "solid" }, () => go("#/")),
     ]));
   }

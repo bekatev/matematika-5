@@ -75,6 +75,11 @@ h1 {
   line-height: 1.15;
 }
 
+.wrap > h2 {
+  margin: 28px 0 0;
+  font-size: 1.7rem;
+}
+
 .lede {
   margin: 0 0 8px;
   max-width: 40rem;
