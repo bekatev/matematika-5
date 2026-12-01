@@ -106,16 +106,16 @@
     const cards = groups.map((group) => {
       const easy = find(group.para, "easy");
       const hard = find(group.para, "hard");
-      const third = find(group.para, "third");
+      const lists = data.sets.filter((set) => set.para === group.para && set.list);
       return el("section", { class: "card" }, [
         el("p", { class: "eyebrow", text: "I თავი · §" + group.para + " · " + group.standard }),
         el("h2", { text: easy.title }),
         el("p", { class: "about", text: easy.about }),
         levelRow(easy),
         levelRow(hard),
-        third ? listRow(third) : null,
+      ].concat(lists.map(listRow)).concat([
         gameRow(group.para),
-      ]);
+      ]));
     });
 
     app.replaceChildren(el("div", { class: "wrap" }, [
@@ -123,7 +123,7 @@
       el("h1", { text: "სავარჯიშოები" }),
       el("p", { class: "lede", text: "თითო გვერდზე თითო სავარჯიშოა. ინსტრუქცია ერთი მოკლე წინადადებაა. ფურცელი საიტიდანვე იბეჭდება." }),
       el("p", { class: "lede", text: "პირველ ფურცელზე მოსწავლე პირდაპირ აკეთებს ნაბიჯს. მეორეზე შედეგი უკვე წერია და რიცხვამდე ორი ან სამი ნაბიჯით უნდა დაბრუნდეს." }),
-      el("p", { class: "hint", text: "§10, §11, §12 და §13. პირველი და მეორე თითო გვერდზეა. §13-ის მესამე 20 ამოცანა ერთ სიაშია. სპრინტი 1 წუთსა და 30 წამში თავდება." }),
+      el("p", { class: "hint", text: "§10, §11, §12 და §13. პირველი და მეორე თითო გვერდზეა. §13-ზე ორი სიაა, თითო 20 ამოცანა. მესამე+ ოდნავ უფრო რთულია. სპრინტი 1 წუთსა და 30 წამში თავდება." }),
       el("p", { class: "hint" }, [
         "§13-ის პრეზენტაცია: ",
         el("a", { href: "prezentacia-13.html" }, ["ხარისხი და რიცხვების ჩაწერა"]),
@@ -285,7 +285,7 @@
       renderMissing();
       return;
     }
-    if (set.level === "third") {
+    if (set.list) {
       renderList(set);
       window.scrollTo(0, 0);
       return;

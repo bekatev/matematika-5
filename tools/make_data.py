@@ -538,7 +538,46 @@ def third_13():
     return items
 
 
-def pack(para, level, kicker, title, standard, about, items, count=30):
+def third_plus_13():
+    calc = "გამოთვალე."
+    items = [
+        ex(calc, "119", task="2⁴ × 3² − 5² =", center=True, lines=6),
+        ex(calc, "904", task="10³ − 2⁵ × 3 =", center=True, lines=6),
+        ex(calc, "300", task="(2³ + 2²) × 5² =", center=True, lines=6),
+        ex(calc, "24", task="3⁴ − 2⁵ − 5² =", center=True, lines=6),
+        ex(calc, "300", task="4² × 5² − 10² =", center=True, lines=6),
+    ]
+    items += [
+        ex("იპოვე მაჩვენებელი.", "3", task="3-ის ხარისხი გავამრავლეთ 4-ზე და მივიღეთ 108.", center=True, lines=5),
+        ex("იპოვე □.", "7", task="□² − 2³ = 41", center=True, lines=5),
+        ex("იპოვე □.", "3", task="3 × □² − 2⁴ = 11", center=True, lines=5),
+        ex("იპოვე □.", "5", task="(□² − 10) × 2 = 30", center=True, lines=5),
+        ex("იპოვე □.", "10", task="5² × □ − 10² = 150", center=True, lines=5),
+    ]
+    items += [
+        ex("ჩაწერე რიცხვი.", "1368", task="10³ + 4×10² − 2⁵", center=True, lines=5),
+        ex("ჩაწერე რიცხვი.", "19708", task="2×10⁴ − 3×10² + 8", center=True, lines=5),
+        ex("იპოვე ციფრი.", "2", task="რიცხვია 6×10³ + 5²×10. ასეულების ციფრი რამდენია?", center=True, lines=5),
+        ex("დიდს გამოაკელი პატარა.", "20", task="2⁷ და 3³ × 4", center=True, lines=5),
+    ]
+    arabic = "ჩაწერე ათობითი რიცხვით."
+    items += [
+        ex(arabic, "1999", task="MCMXCIX", center=True, lines=5),
+        ex(arabic, "2444", task="MMCDXLIV", center=True, lines=5),
+        ex(arabic, "10999", task="X ზედა ხაზით, მერე CMXCIX", center=True, lines=5),
+    ]
+    roman = "შედეგი რომაულად ჩაწერე."
+    items += [
+        ex(roman, "DLXXXIV", task="6×10² − 4²", center=True, lines=6),
+        ex(roman, "DCCCXVI", task="2³ × 10² + 4²", center=True, lines=6),
+    ]
+    items += [
+        ex("რამდენი ნიშანია საჭირო?", "13", task="1 111 ეგვიპტურად. გვაქვს მხოლოდ ერთეული, ათეული და ასეული.", lines=4),
+    ]
+    return items
+
+
+def pack(para, level, kicker, title, standard, about, items, count=30, as_list=False):
     if len(items) != count:
         raise SystemExit(f"{para} {level} has {len(items)} items")
     for i, item in enumerate(items, 1):
@@ -560,6 +599,7 @@ def pack(para, level, kicker, title, standard, about, items, count=30):
         "standard": standard,
         "about": about,
         "items": items,
+        "list": as_list,
     }
 
 
@@ -582,7 +622,9 @@ def main():
         pack("13", "hard", "მეორე", "ხარისხი და რიცხვების ჩაწერა", "მათ.V.1",
              "ფუძე, მაჩვენებელი ან რიცხვი შედეგიდან უნდა აღადგინო. ხშირად ორი ნაბიჯია.", hard_13()),
         pack("13", "third", "მესამე", "ხარისხი და რიცხვების ჩაწერა", "მათ.V.1",
-             "ხარისხი, გაშლა და რომაული ჩანაწერი ერთ ამოცანაშია. სამი ნაბიჯი მაინც.", third_13(), 20),
+             "ხარისხი, გაშლა და რომაული ჩანაწერი ერთ ამოცანაშია. სამი ნაბიჯი მაინც.", third_13(), 20, True),
+        pack("13", "plus", "მესამე+", "ხარისხი და რიცხვების ჩაწერა", "მათ.V.1",
+             "იგივე სახის სიაა, ოდნავ მეტი ნაბიჯით: ფრჩხილი, სამი ხარისხი და გრძელი რომაული.", third_plus_13(), 20, True),
     ]
     checks = {
         ("10", "easy"): ["16", "24", "14", "42", "5", "8"],
@@ -736,6 +778,37 @@ def main():
         raise SystemExit("13 third roman")
     if third_items[19]["answer"] != "27":
         raise SystemExit("13 third egyptian")
+    plus13 = [
+        lambda n: n == 119,
+        lambda n: n == 904,
+        lambda n: n == 300,
+        lambda n: n == 24,
+        lambda n: n == 300,
+        lambda n: 3 ** n * 4 == 108,
+        lambda n: n * n - 8 == 41,
+        lambda n: 3 * n * n - 16 == 11,
+        lambda n: (n * n - 10) * 2 == 30,
+        lambda n: 25 * n - 100 == 150,
+        lambda n: n == 1368,
+        lambda n: n == 19708,
+        lambda n: n == 2,
+        lambda n: n == 20,
+        lambda n: n == 1999,
+        lambda n: n == 2444,
+        lambda n: n == 10999,
+    ]
+    plus_items = by_id["13-plus"]["items"]
+    for i, check in enumerate(plus13):
+        got = int(plus_items[i]["answer"])
+        if not check(got):
+            raise SystemExit(f"13 plus #{i+1} answer {got}")
+        near = [n for n in (got - 2, got - 1, got + 1, got + 2) if n != got and n > 0]
+        if any(check(n) for n in near):
+            raise SystemExit(f"13 plus #{i+1} is not unique near {got}")
+    if plus_items[17]["answer"] != "DLXXXIV" or plus_items[18]["answer"] != "DCCCXVI":
+        raise SystemExit("13 plus roman")
+    if plus_items[19]["answer"] != "13":
+        raise SystemExit("13 plus egyptian")
     for group in sets:
         for item in group["items"]:
             item.pop("answer", None)

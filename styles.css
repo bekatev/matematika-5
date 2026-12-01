@@ -130,7 +130,7 @@ h1 {
 
 .tag.easy { color: var(--easy); }
 .tag.hard { color: var(--hard); }
-.tag.third { color: var(--third); }
+.tag.third, .tag.plus { color: var(--third); }
 
 .bar {
   position: sticky;
