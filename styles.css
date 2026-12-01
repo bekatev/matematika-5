@@ -534,6 +534,61 @@ h1 {
   border-color: var(--easy);
 }
 
+.duel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.duel .choice {
+  min-height: 150px;
+  font-size: clamp(26px, 4vw, 40px);
+}
+
+.ladder {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.ladder i {
+  min-height: 58px;
+  border: 2px dashed #cfc6b8;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+
+.ladder i.filled {
+  border-style: solid;
+  border-color: var(--easy);
+  background: #d9f3e4;
+  color: var(--ink);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.tiles .choice {
+  min-height: 88px;
+  font-size: 1.7rem;
+}
+
+.tiles .choice.used {
+  background: #d9f3e4;
+  border-color: var(--easy);
+  opacity: 1;
+}
+
 .end-title {
   margin-top: 18px;
   font-size: 2rem;

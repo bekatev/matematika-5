@@ -760,7 +760,80 @@
     ].map((item) => quizItem(item[0], item[1], item[2])),
   };
 
-  const catalog = [race, pairs, change, rule, cell, train, sprintCompute, sprintSimple, sprintMissing, sprintChange, sprintRule, sprintCell, sprintNext, rootGame, eqPairs, sprintEq, sprintStory, tower, powerPairs, romanGate, sprintPower, sprintWrite, cubeRoom, romanMarket];
+  function duelRound(scene, left, leftN, right, rightN) {
+    if (left === right || leftN === rightN) throw new Error("დუელი: " + left + " / " + right);
+    return { scene: scene, left: left, right: right, answer: leftN > rightN ? left : right };
+  }
+
+  const bigger = {
+    id: "bigger13",
+    para: "13",
+    title: "ორი კარი",
+    say: "შეეხე იმ კარს, სადაც რიცხვი მეტია.",
+    duel: true,
+    lives: 4,
+    rounds: [
+      duelRound("ორი კარი. სად არის მეტი?", "2⁵", 32, "5²", 25),
+      duelRound("ორი ყუთი კუბებით.", "3³", 27, "2⁴", 16),
+      duelRound("ორი ზარდახშა.", "10²", 100, "4³", 64),
+      duelRound("რომელი კოშკია მაღალი?", "2⁷", 128, "5³", 125),
+      duelRound("ორი ფასი ბაზარზე.", "3⁴", 81, "2⁶", 64),
+      duelRound("ორი ტომარა.", "10³", 1000, "9×10²", 900),
+      duelRound("კედელზე ორი წარწერა.", "XI", 11, "IX", 9),
+      duelRound("ორი ქვის ფილა.", "XL", 40, "XXX", 30),
+      duelRound("ორი საათი.", "XVI", 16, "XIV", 14),
+      duelRound("ორი წლის რიცხვი.", "XXVI", 26, "XXIV", 24),
+      duelRound("ორი მონეტის გროვა.", "CD", 400, "CCC", 300),
+      duelRound("რომელი მეტია?", "CM", 900, "DCCC", 800),
+      duelRound("ორი ჩანაწერი.", "3×10³", 3000, "4×10²", 400),
+      duelRound("სახელები თუ ხარისხი.", "მილიონი", 1000000, "10⁵", 100000),
+      duelRound("ორი ნამრავლი.", "5²×3", 75, "2³×3²", 72),
+      duelRound("რომელი მხარე იგებს?", "3³×4", 108, "4²×5", 80),
+      duelRound("რომაული თუ ხარისხი.", "XIX", 19, "4²", 16),
+      duelRound("თითქმის ტოლია. რომელი მეტია?", "L", 50, "XLIX", 49),
+      duelRound("ზედა ხაზი ათასჯერ ზრდის.", "V ზედა ხაზით", 5000, "M", 1000),
+      duelRound("წიგნის მაგალითი.", "2²×3³", 108, "10²", 100),
+      duelRound("ორი რომაული რიცხვი.", "XC", 90, "LXXX", 80),
+      duelRound("კვადრატი თუ კუბი.", "5³", 125, "11²", 121),
+      duelRound("რიცხვი თუ ხარისხი.", "XX", 20, "2⁴", 16),
+      duelRound("ორი პატარა რიცხვი.", "2³", 8, "6¹", 6),
+    ],
+  };
+
+  function ladderRound(pairs) {
+    const seen = {};
+    pairs.forEach((pair) => {
+      if (seen[pair[1]]) throw new Error("კიბეზე ორი ტოლია: " + pair[0]);
+      seen[pair[1]] = true;
+    });
+    const steps = pairs.slice().sort((a, b) => a[1] - b[1]).map((pair) => pair[0]);
+    return { steps: steps };
+  }
+
+  const ladder = {
+    id: "ladder13",
+    para: "13",
+    title: "რიცხვების კიბე",
+    say: "პატარა რიცხვიდან დაიწყე და რიგრიგობით აწიე კიბეზე.",
+    ladder: true,
+    lives: 4,
+    rounds: [
+      ladderRound([["2²", 4], ["3²", 9], ["10¹", 10], ["2⁴", 16]]),
+      ladderRound([["IV", 4], ["VI", 6], ["IX", 9], ["XI", 11]]),
+      ladderRound([["2³", 8], ["4²", 16], ["3³", 27], ["10²", 100]]),
+      ladderRound([["XIV", 14], ["XIX", 19], ["XXIV", 24], ["XL", 40]]),
+      ladderRound([["3³", 27], ["2⁵", 32], ["6²", 36], ["7²", 49]]),
+      ladderRound([["XX", 20], ["XXX", 30], ["XL", 40], ["L", 50]]),
+      ladderRound([["4²", 16], ["5²", 25], ["3⁴", 81], ["2⁷", 128]]),
+      ladderRound([["3×10", 30], ["2×10²", 200], ["4×10²", 400], ["10³", 1000]]),
+      ladderRound([["VI", 6], ["2⁴", 16], ["XIX", 19], ["5²", 25]]),
+      ladderRound([["C", 100], ["CC", 200], ["CD", 400], ["D", 500]]),
+      ladderRound([["I", 1], ["V", 5], ["X", 10], ["L", 50]]),
+      ladderRound([["6¹", 6], ["IX", 9], ["XIV", 14], ["4²", 16]]),
+    ],
+  };
+
+  const catalog = [race, pairs, change, rule, cell, train, sprintCompute, sprintSimple, sprintMissing, sprintChange, sprintRule, sprintCell, sprintNext, rootGame, eqPairs, sprintEq, sprintStory, tower, powerPairs, romanGate, sprintPower, sprintWrite, cubeRoom, romanMarket, bigger, ladder];
   window.GAME_LIST = catalog.map((game) => ({
     id: game.id,
     para: game.para,
@@ -1004,6 +1077,195 @@
     draw();
   }
 
+  function mountDuel(root, api, game) {
+    stopClock();
+    const maxLives = game.lives || 4;
+    const state = {
+      rounds: shuffle(game.rounds),
+      index: 0,
+      score: 0,
+      lives: maxLives,
+      streak: 0,
+      lock: false,
+      over: "",
+    };
+    const stage = api.el("section", { class: "stage" });
+    root.replaceChildren(topBar(api, game), stage);
+
+    function drawEnd() {
+      const title = state.over === "lives" ? "სიცოცხლე გაგითავდა." : "ყოჩაღ! ყველა კარი გაიარე.";
+      stage.replaceChildren(
+        api.el("p", { class: "eyebrow", text: game.say }),
+        api.el("h1", { class: "end-title", text: title }),
+        api.el("p", { class: "score-line", text: "სწორი კარი " + state.score + " / " + state.rounds.length }),
+        api.el("p", { class: "stars", text: starLine(state.score, state.rounds.length) }),
+        api.button("თავიდან", { class: "solid" }, () => mountDuel(root, api, game))
+      );
+    }
+
+    function draw() {
+      if (state.over || state.lives === 0 || state.index >= state.rounds.length) {
+        state.over = state.lives === 0 ? "lives" : "done";
+        drawEnd();
+        return;
+      }
+      const round = state.rounds[state.index];
+      const sides = Math.random() < 0.5 ? [round.left, round.right] : [round.right, round.left];
+      const doors = api.el("div", { class: "duel" });
+      sides.forEach((text) => {
+        const door = api.el("button", { type: "button", class: "choice", text: text });
+        door.addEventListener("click", () => pick(door, text, round));
+        doors.append(door);
+      });
+      stage.replaceChildren(
+        api.el("p", { class: "say-line", text: game.say }),
+        api.el("div", { class: "hud" }, [
+          api.el("span", { text: "კარი " + (state.index + 1) + " / " + state.rounds.length }),
+          api.el("span", { class: "hearts", text: "♥".repeat(state.lives) + "♡".repeat(maxLives - state.lives) }),
+        ]),
+        api.el("div", { class: "prompt center", text: round.scene }),
+        doors,
+        api.el("p", { class: "feedback", text: "" })
+      );
+    }
+
+    function pick(door, text, round) {
+      if (state.lock) return;
+      state.lock = true;
+      const buttons = stage.querySelectorAll(".choice");
+      const feedback = stage.querySelector(".feedback");
+      buttons.forEach((node) => { node.disabled = true; });
+      const right = text === round.answer;
+      if (right) {
+        door.classList.add("good");
+        state.score += 1;
+        state.streak += 1;
+        feedback.textContent = state.streak > 1 ? "სწორი კარია! ზედიზედ " + state.streak : "სწორი კარია!";
+      } else {
+        door.classList.add("bad");
+        buttons.forEach((node) => {
+          if (node.textContent === round.answer) node.classList.add("good");
+        });
+        feedback.textContent = "მეტია: " + round.answer;
+        state.lives -= 1;
+        state.streak = 0;
+      }
+      window.setTimeout(() => {
+        state.index += 1;
+        state.lock = false;
+        draw();
+      }, right ? 650 : 1100);
+    }
+
+    draw();
+  }
+
+  function mountLadder(root, api, game) {
+    stopClock();
+    const maxLives = game.lives || 4;
+    const state = {
+      rounds: shuffle(game.rounds),
+      index: 0,
+      score: 0,
+      lives: maxLives,
+      step: 0,
+      clean: true,
+      order: [],
+      lock: false,
+      over: "",
+    };
+    const stage = api.el("section", { class: "stage" });
+    root.replaceChildren(topBar(api, game), stage);
+
+    function beginRound() {
+      const round = state.rounds[state.index];
+      state.step = 0;
+      state.clean = true;
+      state.order = shuffle(round.steps);
+    }
+
+    function drawEnd() {
+      const title = state.over === "lives" ? "სიცოცხლე გაგითავდა." : "ყოჩაღ! კიბე ბოლომდე ავედი.";
+      stage.replaceChildren(
+        api.el("p", { class: "eyebrow", text: game.say }),
+        api.el("h1", { class: "end-title", text: title }),
+        api.el("p", { class: "score-line", text: "სუფთა კიბე " + state.score + " / " + state.rounds.length }),
+        api.el("p", { class: "stars", text: starLine(state.score, state.rounds.length) }),
+        api.button("თავიდან", { class: "solid" }, () => mountLadder(root, api, game))
+      );
+    }
+
+    function draw(note) {
+      if (state.over || state.lives === 0) {
+        state.over = "lives";
+        drawEnd();
+        return;
+      }
+      if (state.index >= state.rounds.length) {
+        state.over = "done";
+        drawEnd();
+        return;
+      }
+      const round = state.rounds[state.index];
+      const slots = api.el("div", { class: "ladder", "aria-hidden": "true" });
+      for (let i = 0; i < round.steps.length; i += 1) {
+        slots.append(api.el("i", { class: i < state.step ? "filled" : "", text: i < state.step ? round.steps[i] : String(i + 1) }));
+      }
+      const tiles = api.el("div", { class: "tiles" });
+      state.order.forEach((text) => {
+        const used = round.steps.indexOf(text) < state.step;
+        const tile = api.el("button", { type: "button", class: "choice" + (used ? " used" : ""), text: text });
+        if (!used) tile.addEventListener("click", () => pick(tile, text, round));
+        tiles.append(tile);
+      });
+      stage.replaceChildren(
+        api.el("p", { class: "say-line", text: game.say }),
+        api.el("div", { class: "hud" }, [
+          api.el("span", { text: "კიბე " + (state.index + 1) + " / " + state.rounds.length }),
+          api.el("span", { class: "hearts", text: "♥".repeat(state.lives) + "♡".repeat(maxLives - state.lives) }),
+        ]),
+        slots,
+        tiles,
+        api.el("p", { class: "feedback", text: note || "" })
+      );
+    }
+
+    function pick(tile, text, round) {
+      if (state.lock) return;
+      if (text === round.steps[state.step]) {
+        state.step += 1;
+        if (state.step === round.steps.length) {
+          if (state.clean) state.score += 1;
+          state.lock = true;
+          tile.classList.add("good");
+          window.setTimeout(() => {
+            state.index += 1;
+            state.lock = false;
+            if (state.index < state.rounds.length) beginRound();
+            draw(state.index < state.rounds.length ? "" : "");
+          }, 450);
+          draw("კიბე აწყობილია.");
+          return;
+        }
+        draw("სწორი საფეხურია.");
+        return;
+      }
+      state.lock = true;
+      state.clean = false;
+      state.lives -= 1;
+      tile.classList.add("bad");
+      const feedback = stage.querySelector(".feedback");
+      if (feedback) feedback.textContent = "ეს უფრო დიდია. ჯერ პატარა დარჩა.";
+      window.setTimeout(() => {
+        state.lock = false;
+        draw("");
+      }, 700);
+    }
+
+    beginRound();
+    draw("");
+  }
+
   function topBar(api, game) {
     return api.el("div", { class: "bar noprint" }, [
       api.el("div", { class: "bar-inner" }, [
@@ -1027,6 +1289,14 @@
     document.title = game.title;
     if (game.cards) {
       mountPairs(root, api, game);
+      return true;
+    }
+    if (game.duel) {
+      mountDuel(root, api, game);
+      return true;
+    }
+    if (game.ladder) {
+      mountLadder(root, api, game);
       return true;
     }
     if (!game.rounds) return false;
