@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 
-def ex(say, answer, task=None, table=None, lines=4, center=False, box=None, note=None):
+def ex(say, answer, task=None, table=None, lines=4, center=False, box=None, note=None, help=None):
     item = {
         "say": say,
         "answer": answer,
@@ -19,6 +19,8 @@ def ex(say, answer, task=None, table=None, lines=4, center=False, box=None, note
         item["table"] = {"cols": table[0], "rows": table[1]}
     if note:
         item["note"] = note
+    if help:
+        item["help"] = help
     return item
 
 
@@ -400,51 +402,81 @@ def hard_12():
 def easy_13():
     calc = "გამოთვალე."
     items = [
-        ex(calc, "4", task="2² =", center=True, lines=4),
-        ex(calc, "9", task="3² =", center=True, lines=4),
-        ex(calc, "25", task="5² =", center=True, lines=4),
-        ex(calc, "100", task="10² =", center=True, lines=4),
-        ex(calc, "8", task="2³ =", center=True, lines=4),
-        ex(calc, "64", task="4³ =", center=True, lines=4),
-        ex(calc, "125", task="5³ =", center=True, lines=4),
-        ex(calc, "1000", task="10³ =", center=True, lines=4),
+        ex(calc, "4", task="2² =", center=True, lines=3,
+           help="მეორე ხარისხს კვადრატი ჰქვია. 2 თავის თავზე მრავლდება: 2 × 2."),
+        ex(calc, "9", task="3² =", center=True, lines=3,
+           help="კვადრატი ორჯერ გამრავლებაა. აქ მამრავლი ორჯერ 3-ია: 3 × 3."),
+        ex(calc, "25", task="5² =", center=True, lines=3,
+           help="5 მეორე ხარისხშია. ჩაწერე 5 ორჯერ და გაამრავლე: 5 × 5."),
+        ex(calc, "100", task="10² =", center=True, lines=3,
+           help="10-ის კვადრატი იკითხება „10 მეორე ხარისხში“. ეს არის 10 × 10."),
+        ex(calc, "8", task="2³ =", center=True, lines=3,
+           help="მესამე ხარისხს კუბი ჰქვია. 2 სამჯერ მრავლდება: 2 × 2 × 2."),
+        ex(calc, "64", task="4³ =", center=True, lines=3,
+           help="4-ის კუბი სამი ოთხიანის ნამრავლია: 4 × 4 × 4."),
+        ex(calc, "125", task="5³ =", center=True, lines=3,
+           help="მაჩვენებელი 3 გვეუბნება, რომ 5 სამჯერ იწერება: 5 × 5 × 5."),
+        ex(calc, "1000", task="10³ =", center=True, lines=3,
+           help="10-ის კუბი იკითხება „10 მესამე ხარისხში“. ეს არის 10 × 10 × 10."),
     ]
     power = "ჩაწერე ხარისხით."
     items += [
-        ex(power, "6²", task="6 × 6", center=True, lines=3),
-        ex(power, "4³", task="4 × 4 × 4", center=True, lines=3),
-        ex(power, "2⁴", task="2 × 2 × 2 × 2", center=True, lines=3),
-        ex(power, "10⁴", task="10 × 10 × 10 × 10", center=True, lines=3),
-        ex(power, "7⁵", task="7 × 7 × 7 × 7 × 7", center=True, lines=3),
-        ex(power, "3²", task="3 × 3", center=True, lines=3),
+        ex(power, "6²", task="6 × 6", center=True, lines=3,
+           help="ფუძეა განმეორებული მამრავლი, მაჩვენებელი კი თვლის, რამდენჯერ წერია იგი. აქ 6 ორჯერ წერია."),
+        ex(power, "4³", task="4 × 4 × 4", center=True, lines=3,
+           help="სამი ერთნაირი მამრავლი მესამე ხარისხია. ფუძეა 4, მაჩვენებელი 3."),
+        ex(power, "2⁴", task="2 × 2 × 2 × 2", center=True, lines=3,
+           help="დათვალე ორიანები. რამდენიცაა, ის მაჩვენებელია. ფუძე რჩება 2."),
+        ex(power, "10⁴", task="10 × 10 × 10 × 10", center=True, lines=3,
+           help="10 ოთხჯერ მრავლდება თავის თავზე. ფუძეა 10, მაჩვენებელი 4."),
+        ex(power, "7⁵", task="7 × 7 × 7 × 7 × 7", center=True, lines=3,
+           help="მაჩვენებელი არის მამრავლების რაოდენობა. აქ შვიდი ხუთჯერ წერია."),
+        ex(power, "3²", task="3 × 3", center=True, lines=3,
+           help="ორი ერთნაირი მამრავლი კვადრატია. ფუძეა 3, მაჩვენებელი 2."),
     ]
     ten = "ჩაწერე 10-ის ხარისხით."
     items += [
-        ex(ten, "10²", task="100", center=True, lines=3),
-        ex(ten, "10³", task="1 000", center=True, lines=3),
-        ex(ten, "10⁴", task="10 000", center=True, lines=3),
-        ex(ten, "10⁵", task="100 000", center=True, lines=3),
-        ex(ten, "10⁶", task="მილიონი", center=True, lines=3),
-        ex(ten, "10⁹", task="მილიარდი", center=True, lines=3),
+        ex(ten, "10²", task="100", center=True, lines=3,
+           help="100 = 10 × 10. ნულების რაოდენობა მაჩვენებელია, ფუძე კი 10."),
+        ex(ten, "10³", task="1 000", center=True, lines=3,
+           help="1000 სამი ათეულის ნამრავლია. სამი ნული ნიშნავს მესამე ხარისხს."),
+        ex(ten, "10⁴", task="10 000", center=True, lines=3,
+           help="დათვალე ნულები. რამდენიცაა, 10 იმ ხარისხშია."),
+        ex(ten, "10⁵", task="100 000", center=True, lines=3,
+           help="100 000 რომ მივიღოთ, 10 თავის თავზე ხუთჯერ უნდა გავამრავლოთ."),
+        ex(ten, "10⁶", task="მილიონი", center=True, lines=3,
+           help="მილიონი 1 და ექვსი ნულია. ეს 10-ის მეექვსე ხარისხია."),
+        ex(ten, "10⁹", task="მილიარდი", center=True, lines=3,
+           help="მილიარდი 1 და ცხრა ნულია. მაჩვენებელი 9-ია, ფუძე 10."),
     ]
     expand = "გაშალე 10-ის ხარისხებით."
     items += [
-        ex(expand, "3×10³ + 5×10² + 4×10 + 8", task="3 548", center=True, lines=4),
-        ex(expand, "8×10³ + 4×10² + 5×10 + 3", task="8 453", center=True, lines=4),
-        ex(expand, "2×10² + 6", task="206", center=True, lines=4),
-        ex(expand, "7×10³ + 3×10²", task="7 300", center=True, lines=4),
+        ex(expand, "3×10³ + 5×10² + 4×10 + 8", task="3 548", center=True, lines=3,
+           help="ცალ-ცალკე გამოყავი ათასეულები, ასეულები, ათეულები და ერთეულები. ათეული იწერება × 10-ით."),
+        ex(expand, "8×10³ + 4×10² + 5×10 + 3", task="8 453", center=True, lines=3,
+           help="მარცხნიდან პირველი ციფრი ათასეულებია, მერე ასეულები, ათეულები და ერთეულები."),
+        ex(expand, "2×10² + 6", task="206", center=True, lines=3,
+           help="2 ასეულებში დგას, ათეულების ადგილი ცარიელია, 6 ერთეულია. ცარიელი ადგილი ნულია."),
+        ex(expand, "7×10³ + 3×10²", task="7 300", center=True, lines=3,
+           help="7 ათასეულებშია, 3 ასეულებში. ათეულები და ერთეულები არ წერია, ამიტომ იქ ნულია."),
     ]
     arabic = "ჩაწერე ათობითი რიცხვით."
     items += [
-        ex(arabic, "12", task="XII", center=True, lines=3),
-        ex(arabic, "4", task="IV", center=True, lines=3),
-        ex(arabic, "26", task="XXVI", center=True, lines=3),
-        ex(arabic, "9", task="IX", center=True, lines=3),
+        ex(arabic, "12", task="XII", center=True, lines=3,
+           help="X არის 10, I არის 1. ტოლი ან უფრო მცირე ნიშანი მარჯვნივ ემატება."),
+        ex(arabic, "4", task="IV", center=True, lines=3,
+           help="I მარცხნივ დგას V-სთან. მცირე ნიშანი დიდის მარცხნივ აკლდება."),
+        ex(arabic, "26", task="XXVI", center=True, lines=3,
+           help="ჯერ ორი ათეული შეკრიბე, მერე მარჯვნივ მდგომი VI. მარჯვნივ დგომა მიმატებაა."),
+        ex(arabic, "9", task="IX", center=True, lines=3,
+           help="I მარცხნივ დგას X-თან. მცირე ნიშანი დიდს აკლდება, არ ემატება."),
     ]
     roman = "ჩაწერე რომაული ციფრებით."
     items += [
-        ex(roman, "XV", task="15", center=True, lines=3),
-        ex(roman, "XXIV", task="24", center=True, lines=3),
+        ex(roman, "XV", task="15", center=True, lines=3,
+           help="15 არის 10 და 5. ათი X-ია, ხუთი V-ია. მარჯვნივ მდგომი ნიშანი ემატება."),
+        ex(roman, "XXIV", task="24", center=True, lines=3,
+           help="24 არის ორი ათეული და 4. 4 იწერება IV-თ, რადგან 1 ხუთს აკლდება."),
     ]
     return items
 

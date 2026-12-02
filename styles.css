@@ -322,6 +322,25 @@ h1 {
   margin-bottom: 4mm;
 }
 
+.help {
+  margin: 5mm 0 0;
+  padding: 3mm 4mm;
+  background: #f3efe6;
+  border-left: 4px solid var(--easy);
+  font-size: 16px;
+  line-height: 1.4;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.help b { font-weight: 700; }
+
+.sheet.has-help .say { margin-top: 5mm; }
+.sheet.has-help .task.center { margin-top: 6mm; }
+.sheet.has-help .rule { height: 10mm; }
+.sheet.has-help .answer { margin-top: 4mm; }
+.sheet.has-help .answer i { height: 10mm; }
+
 .grid {
   width: 100%;
   border-collapse: collapse;

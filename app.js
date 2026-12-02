@@ -68,7 +68,14 @@
       kids.push(el("p", { class: "answer" }, ["პასუხი:", el("i")]));
     }
 
-    return el("article", { class: "sheet" }, kids);
+    if (item.help) {
+      kids.splice(item.task ? 4 : 3, 0, el("p", { class: "help" }, [
+        el("b", { text: "ახსნა. " }),
+        item.help,
+      ]));
+    }
+
+    return el("article", { class: item.help ? "sheet has-help" : "sheet" }, kids);
   }
 
   function table(spec) {
