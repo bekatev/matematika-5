@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>დამოუკიდებელი სამუშაო — §10–§13</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #1d2430; --line: #d9d0c2; --muted: #5c6778; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: #ece7df;
+    font-family: "Noto Sans Georgian", Sylfaen, "DejaVu Sans", "Segoe UI", sans-serif;
+  }
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 16px auto;
+    background: white;
+    padding: 14mm 14mm 16mm;
+    box-shadow: 0 12px 40px rgba(29, 36, 48, .12);
+  }
+  header { display: flex; justify-content: space-between; gap: 16px; align-items: flex-end; border-bottom: 3px solid var(--ink); padding-bottom: 8px; }
+  .kicker { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #9a3412; }
+  h1 { margin: 2px 0 0; font-size: 26px; line-height: 1.15; }
+  .meta { margin: 4px 0 0; font-size: 14px; }
+  .scorebox {
+    border: 2px solid var(--ink); border-radius: 12px; min-width: 88px;
+    text-align: center; padding: 6px 10px; font-weight: 800;
+  }
+  .scorebox b { display: block; font-size: 22px; }
+  .who { display: flex; gap: 18px; flex-wrap: wrap; margin: 10px 0 4px; font-weight: 700; font-size: 14px; }
+  .who span { border-bottom: 1.5px solid var(--ink); min-width: 140px; display: inline-block; }
+  ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+  li {
+    break-inside: avoid;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 8px;
+  }
+  .n {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--ink); color: white; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; font-size: 14px;
+  }
+  .q { font-size: 15px; line-height: 1.45; }
+  .q b.pts { float: right; font-size: 12px; color: var(--muted); font-weight: 800; }
+  .eq { font-weight: 800; font-size: 18px; }
+  .eq sup { font-size: .65em; }
+  .line { border-bottom: 1px solid #c9c0b2; height: 26px; margin-top: 2px; }
+  .tools { width: 210mm; margin: 12px auto 24px; display: flex; gap: 8px; }
+  button, a.btn {
+    font-family: inherit; font-weight: 800; text-decoration: none;
+    background: var(--ink); color: white; border: 0; border-radius: 999px;
+    padding: 8px 14px; cursor: pointer;
+  }
+  a.btn.ghost { background: white; color: var(--ink); }
+  @page { size: A4; margin: 12mm; }
+  @media print {
+    body { background: white; }
+    .sheet { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+    .tools { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="tools">
+  <button type="button" onclick="print()">ბეჭდვა</button>
+  <a class="btn ghost" href="damoukidebeli-2-pasuxebi.html">პასუხები მასწავლებლისთვის</a>
+  <a class="btn ghost" href="index.html">სავარჯიშოები</a>
+</div>
+<article class="sheet">
+  <header>
+    <div>
+      <p class="kicker">V კლასი · I წიგნი · §10–§13</p>
+      <h1>დამოუკიდებელი სამუშაო</h1>
+      <p class="meta">გამოსახულება, დამოკიდებულება, განტოლება, ხარისხი · 15 კითხვა</p>
+    </div>
+    <div class="scorebox">ქულა<b>/ 20</b></div>
+  </header>
+  <p class="who">სახელი <span></span> კლასი <span style="min-width:70px"></span> თარიღი <span style="min-width:110px"></span></p>
+  <ol>
+    <li><div class="n">1</div><div class="q"><b class="pts">1 ქულა</b> გამოთვალე: <span class="eq">40 − 5 × 6</span><div class="line"></div></div></li>
+    <li><div class="n">2</div><div class="q"><b class="pts">1 ქულა</b> მოკლედ ჩაწერე გამოსახულება: ჯერ შევკრიბოთ 8 და 4, შემდეგ გავყოთ 3-ზე.<div class="line"></div></div></li>
+    <li><div class="n">3</div><div class="q"><b class="pts">1 ქულა</b> გაამარტივე: <span class="eq">6 × y − 2 × y</span><div class="line"></div></div></li>
+    <li><div class="n">4</div><div class="q"><b class="pts">1 ქულა</b> იპოვე მნიშვნელობა: <span class="eq">a = 4, &nbsp; 3 × a + 5</span><div class="line"></div></div></li>
+    <li><div class="n">5</div><div class="q"><b class="pts">1 ქულა</b> დაწერე: იზრდება ან მცირდება. ჭიქიდან წყალს სვამენ. დარჩენილი წყალი იზრდება თუ მცირდება?<div class="line"></div></div></li>
+    <li><div class="n">6</div><div class="q"><b class="pts">1 ქულა</b> ჩაწერე ასოთი: რიცხვი <span class="eq">n</span>-ია. ჩაწერე რიცხვი, რომელიც მასზე 9-ით მეტია.<div class="line"></div></div></li>
+    <li><div class="n">7</div><div class="q"><b class="pts">1 ქულა</b> ამოხსენი: <span class="eq">4 × x − 6 = 22</span><div class="line"></div></div></li>
+    <li><div class="n">8</div><div class="q"><b class="pts">1 ქულა</b> დაწერე: კი ან არა. <span class="eq">x = 5, &nbsp; (x + 3) × 2 = 16</span><div class="line"></div></div></li>
+    <li><div class="n">9</div><div class="q"><b class="pts">1 ქულა</b> გამოთვალე: <span class="eq">8<sup>2</sup></span><div class="line"></div></div></li>
+    <li><div class="n">10</div><div class="q"><b class="pts">1 ქულა</b> ჩაწერე 10-ის ხარისხით: <span class="eq">1 000</span><div class="line"></div></div></li>
+    <li><div class="n">11</div><div class="q"><b class="pts">2 ქულა</b> კლასში ვაჟი გოგოზე 6-ით მეტია. სულ 30 მოსწავლეა. გოგო რამდენია?<div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div></li>
+    <li><div class="n">12</div><div class="q"><b class="pts">2 ქულა</b> რიცხვი გავყავით 4-ზე და მიღებულს დავუმატეთ 6. გამოვიდა 11. თავიდან რომელი რიცხვი იყო?<div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div></li>
+    <li><div class="n">13</div><div class="q"><b class="pts">2 ქულა</b> გახსენი ფრჩხილები და იპოვე მნიშვნელობა, თუ <span class="eq">x = 5</span>: <span class="eq">2 × (x + 4)</span><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div></li>
+    <li><div class="n">14</div><div class="q"><b class="pts">2 ქულა</b> გამოთვალე <span class="eq">4<sup>2</sup> × 2</span> და შედეგი რომაულად ჩაწერე.<div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div></li>
+    <li><div class="n">15</div><div class="q"><b class="pts">2 ქულა</b> მანქანა ერთნაირი სიჩქარით 3 საათში 90 კილომეტრს გადის. 5 საათში რამდენ კილომეტრს გაივლის?<div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div></li>
+  </ol>
+</article>
+</body>
+</html>
