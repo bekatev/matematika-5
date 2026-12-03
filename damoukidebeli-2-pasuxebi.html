@@ -7,36 +7,43 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --ink: #1d2430; }
+  :root { --ink: #1d2430; --muted: #5c6778; }
   * { box-sizing: border-box; }
   body {
-    margin: 0; background: #ece7df; color: var(--ink);
+    margin: 0; background: #e7e1d6; color: var(--ink);
     font-family: "Noto Sans Georgian", Sylfaen, "DejaVu Sans", "Segoe UI", sans-serif;
   }
   .sheet {
-    width: 210mm; margin: 16px auto; background: white;
-    padding: 14mm; box-shadow: 0 12px 40px rgba(29, 36, 48, .12);
+    width: 210mm; margin: 0 auto 16px; background: #fffdf9;
+    padding: 12mm 13mm; box-shadow: 0 12px 40px rgba(29, 36, 48, .12);
   }
   .warn {
     margin: 0 0 10px; font-weight: 800; color: #9a3412;
     background: #fff4d4; border-radius: 10px; padding: 8px 12px;
   }
   h1 { margin: 0 0 4px; font-size: 26px; }
-  .meta { margin: 0 0 12px; }
-  ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
-  li { line-height: 1.45; }
-  b { font-size: 17px; }
-  .tag { color: #9a3412; font-weight: 800; font-size: 13px; }
-  .tools { width: 210mm; margin: 12px auto 24px; display: flex; gap: 8px; }
+  .meta { margin: 0 0 12px; color: var(--muted); }
+  ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  li {
+    display: grid; grid-template-columns: 28px 1fr; gap: 8px;
+    line-height: 1.45; break-inside: avoid;
+  }
+  .n {
+    width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: white;
+    font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 13px;
+  }
+  .tag { color: #9a3412; font-weight: 800; font-size: 12px; }
+  b { font-size: 16px; }
+  .tools { width: 210mm; margin: 14px auto; display: flex; gap: 8px; }
   a, button {
     font-family: inherit; font-weight: 800; text-decoration: none;
     background: var(--ink); color: white; border: 0; border-radius: 999px; padding: 8px 14px;
   }
   a.ghost { background: white; color: var(--ink); }
-  @page { size: A4; margin: 12mm; }
+  @page { size: A4; margin: 10mm; }
   @media print {
     body { background: white; }
-    .sheet { width: auto; margin: 0; padding: 0; box-shadow: none; }
+    .sheet { width: auto; margin: 0; padding: 0; box-shadow: none; background: white; }
     .tools { display: none; }
   }
 </style>
@@ -49,23 +56,23 @@
 <article class="sheet">
   <p class="warn">მასწავლებლის ფურცელია. მოსწავლეს არ დაურიგო.</p>
   <h1>პასუხები და გზა</h1>
-  <p class="meta">15 კითხვა · სულ 20 ქულა. მაგალითი 1 ქულა. ამოცანაში ჩანაწერი 1 ქულა და პასუხი 1 ქულა.</p>
+  <p class="meta">15 კითხვა · სულ 20 ქულა. 1–10 თითო 1 ქულა. 11–15-ში ჩანაწერი 1 ქულა და პასუხი 1 ქულა.</p>
   <ol>
-    <li><span class="tag">§10</span> 40 − 30 = <b>10</b></li>
-    <li><span class="tag">§10</span> <b>(8 + 4) : 3</b>. ფრჩხილები საჭიროა.</li>
-    <li><span class="tag">§10</span> <b>4 × y</b>. 4y-ც სწორია.</li>
-    <li><span class="tag">§10</span> 3 × 4 + 5 = <b>17</b></li>
-    <li><span class="tag">§11</span> <b>მცირდება</b></li>
-    <li><span class="tag">§11</span> <b>n + 9</b></li>
-    <li><span class="tag">§12</span> 4 × x = 28, <b>x = 7</b></li>
-    <li><span class="tag">§12</span> (5 + 3) × 2 = 16. <b>კი</b></li>
-    <li><span class="tag">§13</span> 8 × 8 = <b>64</b></li>
-    <li><span class="tag">§13</span> <b>10³</b></li>
-    <li><span class="tag">§12</span> გოგო x, ბიჭი x + 6. x + (x + 6) = 30. 2x = 24. <b>12 გოგო</b></li>
-    <li><span class="tag">§11</span> ჯერ 6 გამოვაკლოთ: 11 − 6 = 5. შემდეგ 4-ზე გავამრავლოთ. <b>20</b></li>
-    <li><span class="tag">§10</span> 2 × x + 8. 2 × 5 + 8 = <b>18</b>. პირდაპირ 2 × 9 = 18-ც სწორია.</li>
-    <li><span class="tag">§13</span> 16 × 2 = <b>32</b>, რომაულად <b>XXXII</b></li>
-    <li><span class="tag">§11</span> 90 : 3 = 30 კმ საათში. 30 × 5 = <b>150 კმ</b></li>
+    <li><div class="n">1</div><div><span class="tag">§10</span> ჯერ ფრჩხილები: 5 + 3 = 8. შემდეგ 6 × 8 = 48. 80 − 48 = <b>32</b></div></li>
+    <li><div class="n">2</div><div><span class="tag">§10</span> <b>(9 + 6) × 2 − 4</b>. ფრჩხილები საჭიროა, რომ ჯერ შეკრება შესრულდეს.</div></li>
+    <li><div class="n">3</div><div><span class="tag">§10</span> 9a + 2a = 11a და −4b + 7b = 3b. <b>11a + 3b</b>. 11 × a + 3 × b-ც სწორია.</div></li>
+    <li><div class="n">4</div><div><span class="tag">§10</span> 4 × 5 + 3 × 2 − 5 = 20 + 6 − 5 = <b>21</b></div></li>
+    <li><div class="n">5</div><div><span class="tag">§11</span> n რომ იზრდება, 2 × n-იც იზრდება და 30-ს სულ უფრო დიდი რიცხვი აკლდება. <b>მცირდება</b></div></li>
+    <li><div class="n">6</div><div><span class="tag">§11</span> <b>3 × n − 8</b>. 3n − 8-ც სწორია.</div></li>
+    <li><div class="n">7</div><div><span class="tag">§12</span> x − 2 = 35 : 5 = 7. <b>x = 9</b>. შემოწმება: 5 × 7 = 35.</div></li>
+    <li><div class="n">8</div><div><span class="tag">§12</span> 2 × (8 + 4) = 2 × 12 = 24. 24 არ უდრის 20-ს. <b>არა</b></div></li>
+    <li><div class="n">9</div><div><span class="tag">§13</span> 5³ = 125, 4² = 16. 125 − 16 = <b>109</b></div></li>
+    <li><div class="n">10</div><div><span class="tag">§13</span> 5 × 1000 + 2 × 10 + 8 = 5000 + 20 + 8 = <b>5028</b>. ასეულების ადგილზე 0 დგას.</div></li>
+    <li><div class="n">11</div><div><span class="tag">§12</span> ლურჯი x, წითელი x + 5. x + (x + 5) = 31. 2x = 26. <b>13 ლურჯი და 18 წითელი</b></div></li>
+    <li><div class="n">12</div><div><span class="tag">§11</span> უკან: 7 × 4 = 28, 28 − 6 = 22, 22 : 2 = <b>11</b></div></li>
+    <li><div class="n">13</div><div><span class="tag">§10</span> 4 × a + 12 − 2 × a = 2 × a + 12. 2 × 6 + 12 = <b>24</b>. პირდაპირ 4 × 9 − 12 = 24-ც სწორია.</div></li>
+    <li><div class="n">14</div><div><span class="tag">§13</span> 27 + 16 = <b>43</b>, რომაულად <b>XLIII</b></div></li>
+    <li><div class="n">15</div><div><span class="tag">§11</span> 240 : 4 = 60 კმ საათში. 420 : 60 = <b>7 საათი</b></div></li>
   </ol>
 </article>
 </body>
