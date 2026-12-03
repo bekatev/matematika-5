@@ -143,6 +143,10 @@
         "§13-ის პრეზენტაცია: ",
         el("a", { href: "prezentacia-13.html" }, ["ხარისხი და რიცხვების ჩაწერა"]),
       ]),
+      el("p", { class: "hint" }, [
+        "დამოუკიდებელი სამუშაო: ",
+        el("a", { href: "damoukidebeli-2.html" }, ["გამოსახულება, დამოკიდებულება, განტოლება, ხარისხი"]),
+      ]),
       el("div", { class: "cards" }, cardsFor(book1)),
       el("h2", { text: "II წიგნი" }),
       el("p", { class: "hint" }, [
