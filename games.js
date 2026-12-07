@@ -285,8 +285,8 @@
   }
 
   const words = ["იზრდება", "მცირდება", "არ იცვლება"];
-  const sprintSeconds = 90;
-  const sprintLead = "გაქვს 1 წუთი და 30 წამი. ";
+  const sprintSeconds = 15;
+  const sprintLead = "გაქვს 15 წამი. ";
 
   const sprintCompute = {
     id: "sprint10",
@@ -1214,6 +1214,7 @@
     para: game.para,
     title: game.title,
     timed: Boolean(game.seconds),
+    seconds: game.seconds || 0,
   }));
 
   function formatTime(total) {
@@ -1252,7 +1253,7 @@
         const node = stage.querySelector(".clock");
         if (node) {
           node.textContent = formatTime(state.left);
-          if (state.left <= 10) node.classList.add("low");
+          if (state.left <= 5) node.classList.add("low");
         }
         if (state.left <= 0) {
           state.over = "time";
@@ -1319,7 +1320,7 @@
         choices.append(choiceButton);
       });
       const hudKids = timed ? [
-        api.el("span", { class: state.left <= 10 ? "clock low" : "clock", text: formatTime(state.left) }),
+        api.el("span", { class: state.left <= 5 ? "clock low" : "clock", text: formatTime(state.left) }),
         api.el("span", { text: "სწორია " + state.score }),
       ] : [
         api.el("span", { text: (game.step || "კითხვა") + " " + (state.index + 1) + " / " + state.rounds.length }),

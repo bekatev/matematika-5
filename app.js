@@ -161,6 +161,12 @@
     ]));
   }
 
+  function clockLabel(total) {
+    const minutes = Math.floor(total / 60);
+    const seconds = total % 60;
+    return minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
+  }
+
   function gameButtons(games) {
     return games.map((game) => button(game.title, {}, () => go("#/play/" + game.id)));
   }
@@ -176,7 +182,7 @@
     ];
     if (timed.length) {
       rows.push(el("div", { class: "row" }, [
-        el("span", { class: "tag play", text: "1:30" }),
+        el("span", { class: "tag play", text: clockLabel(timed[0].seconds) }),
       ].concat(gameButtons(timed))));
     }
     return el("div", {}, rows);
