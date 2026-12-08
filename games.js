@@ -878,6 +878,7 @@
     para: "1",
     title: "რომელი რიცხვი",
     say: "შეეხე იმ კარს, რომელიც წესს ერგება.",
+    questionSeconds: 10,
     duel: true,
     lives: 4,
     rounds: [
@@ -913,6 +914,7 @@
     para: "1",
     title: "გამყოფის წყვილი",
     say: "შეაბრუნე ორი ბარათი. იპოვე რიცხვი და მისი თვისება.",
+    questionSeconds: 10,
     cards: [
       ["24", "იყოფა 6-ზე"],
       ["15", "იყოფა 5-ზე"],
@@ -930,6 +932,7 @@
     para: "1",
     title: "გამყოფის კიბე",
     say: "ეს რიცხვები ერთი რიცხვის გამყოფებია. პატარიდან დაალაგე.",
+    questionSeconds: 10,
     ladder: true,
     lives: 4,
     rounds: [
@@ -953,6 +956,7 @@
     para: "1",
     title: "ბოლო ციფრი",
     say: "წაიკითხე და აირჩიე.",
+    questionSeconds: 10,
     lives: 4,
     rounds: [
       ["ბოლო ციფრი 0-ია.\nრიცხვი იყოფა 10-ზე?", "კი", ["არა", "მხოლოდ 3-ზე"]],
@@ -983,6 +987,7 @@
     para: "1",
     title: "ციფრთა ჯამი",
     say: "ჯერ ციფრები შეკრიბე, მერე აირჩიე.",
+    questionSeconds: 10,
     lives: 4,
     rounds: [
       ["ციფრთა ჯამი 9-ია.\nრიცხვი 9-ზე იყოფა?", "კი", ["არა", "მხოლოდ 2-ზე"]],
@@ -1224,6 +1229,63 @@
     return minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
   }
 
+  function resetQuestionClock(state, seconds) {
+    stopClock();
+    state.left = seconds;
+    state.expired = false;
+  }
+
+  function runQuestionClock(stage, state) {
+    stopClock();
+    clockId = window.setInterval(() => {
+      if (!stage.isConnected) {
+        stopClock();
+        return;
+      }
+      if (state.expired || state.over) return;
+      state.left -= 1;
+      paintQuestionClock(stage, state);
+      if (state.left <= 0) {
+        state.expired = true;
+        state.left = 0;
+        stopClock();
+        paintQuestionClock(stage, state);
+      }
+    }, 1000);
+  }
+
+  function questionClockNode(api, state) {
+    return api.el("span", {
+      class: state.left <= 5 ? "clock low" : "clock",
+      text: formatTime(state.left),
+    });
+  }
+
+  function questionTimeBanner(api, state) {
+    if (state.expired) return api.el("p", { class: "time-banner out", text: "დრო გავიდა" });
+    return api.el("p", {
+      class: "time-banner" + (state.left <= 5 ? " low" : ""),
+      text: state.left + " წამი",
+    });
+  }
+
+  function paintQuestionClock(stage, state) {
+    const node = stage.querySelector(".clock");
+    if (node) {
+      node.textContent = formatTime(state.left);
+      node.classList.toggle("low", state.left <= 5);
+    }
+    const banner = stage.querySelector(".time-banner");
+    if (!banner) return;
+    if (state.expired || state.left <= 0) {
+      banner.textContent = "დრო გავიდა";
+      banner.className = "time-banner out";
+      return;
+    }
+    banner.textContent = state.left + " წამი";
+    banner.className = "time-banner" + (state.left <= 5 ? " low" : "");
+  }
+
   function mountQuiz(root, api, game) {
     stopClock();
     const timed = Boolean(game.seconds);
@@ -1238,6 +1300,7 @@
       marks: [],
       lock: false,
       left: game.seconds || 0,
+      expired: false,
       over: "",
     };
     const stage = api.el("section", { class: "stage" });
@@ -1309,6 +1372,7 @@
         if (state.rounds.length > 1 && state.rounds[0] === last) state.rounds.push(state.rounds.shift());
         state.index = 0;
       }
+      if (game.questionSeconds) resetQuestionClock(state, game.questionSeconds);
       const round = state.rounds[state.index];
       const short = round.choices.every((choice) => choice.length <= 12);
       const columns = short && (round.choices.length === 2 || round.choices.length === 3);
@@ -1326,9 +1390,11 @@
         api.el("span", { text: (game.step || "კითხვა") + " " + (state.index + 1) + " / " + state.rounds.length }),
         api.el("span", { class: "hearts", text: "♥".repeat(state.lives) + "♡".repeat(maxLives - state.lives) }),
       ];
+      if (game.questionSeconds) hudKids.unshift(questionClockNode(api, state));
       if (state.streak > 1) hudKids.push(api.el("span", { text: "ზედიზედ " + state.streak }));
       const parts = [
         api.el("p", { class: "say-line", text: game.say }),
+        game.questionSeconds ? questionTimeBanner(api, state) : null,
         api.el("div", { class: "hud" }, hudKids),
         trackRow(),
         api.el("div", { class: game.center ? "prompt center" : "prompt", text: round.prompt }),
@@ -1336,10 +1402,12 @@
         api.el("p", { class: "feedback", text: "" }),
       ].filter(Boolean);
       stage.replaceChildren.apply(stage, parts);
+      if (game.questionSeconds) runQuestionClock(stage, state);
     }
 
     function pick(choiceButton, choice, round) {
       if (state.lock) return;
+      if (game.questionSeconds) stopClock();
       state.lock = true;
       const buttons = stage.querySelectorAll(".choice");
       const feedback = stage.querySelector(".feedback");
@@ -1385,7 +1453,15 @@
       { key: index + "a", pair: index, text: pair[0], open: false, done: false },
       { key: index + "b", pair: index, text: pair[1], open: false, done: false },
     ]));
-    const state = { open: [], lock: false, moves: 0, found: 0 };
+    const state = {
+      open: [],
+      lock: false,
+      moves: 0,
+      found: 0,
+      left: game.questionSeconds || 0,
+      expired: false,
+      armClock: Boolean(game.questionSeconds),
+    };
     const stage = api.el("section", { class: "stage" });
     root.replaceChildren(topBar(api, game), stage);
 
@@ -1404,22 +1480,36 @@
       });
       const kids = [
         api.el("p", { class: "say-line", text: game.say }),
+        ...(game.questionSeconds ? [questionTimeBanner(api, state)] : []),
         api.el("div", { class: "hud" }, [
+          game.questionSeconds ? questionClockNode(api, state) : null,
           api.el("span", { text: "სვლა: " + state.moves }),
           api.el("span", { text: "წყვილი: " + state.found + " / " + total }),
-        ]),
+        ].filter(Boolean)),
         grid,
       ];
+      if (game.questionSeconds && state.found < total) {
+        kids.push(api.el("p", { class: "feedback", text: state.expired ? "დრო გავიდა." : "" }));
+      }
       if (state.found === total) {
+        stopClock();
         kids.push(api.el("h1", { class: "end-title", text: "ყოჩაღ! ყველა წყვილი იპოვე." }));
         kids.push(api.button("თავიდან", { class: "solid" }, () => mountPairs(root, api, game)));
       }
-      stage.replaceChildren.apply(stage, kids);
+      stage.replaceChildren.apply(stage, kids.filter(Boolean));
+      if (state.armClock && state.found < total) {
+        state.armClock = false;
+        runQuestionClock(stage, state);
+      }
     }
 
     function flip(index) {
       const card = deck[index];
       if (state.lock || card.open || card.done) return;
+      if (game.questionSeconds) {
+        resetQuestionClock(state, game.questionSeconds);
+        state.armClock = true;
+      }
       card.open = true;
       state.open.push(card);
       if (state.open.length < 2) {
@@ -1463,12 +1553,15 @@
       lives: maxLives,
       streak: 0,
       lock: false,
+      left: 0,
+      expired: false,
       over: "",
     };
     const stage = api.el("section", { class: "stage" });
     root.replaceChildren(topBar(api, game), stage);
 
     function drawEnd() {
+      stopClock();
       const title = state.over === "lives" ? "სიცოცხლე გაგითავდა." : "ყოჩაღ! ყველა კარი გაიარე.";
       stage.replaceChildren(
         api.el("p", { class: "eyebrow", text: game.say }),
@@ -1485,6 +1578,7 @@
         drawEnd();
         return;
       }
+      if (game.questionSeconds) resetQuestionClock(state, game.questionSeconds);
       const round = state.rounds[state.index];
       const sides = Math.random() < 0.5 ? [round.left, round.right] : [round.right, round.left];
       const doors = api.el("div", { class: "duel" });
@@ -1495,18 +1589,22 @@
       });
       stage.replaceChildren(
         api.el("p", { class: "say-line", text: game.say }),
+        ...(game.questionSeconds ? [questionTimeBanner(api, state)] : []),
         api.el("div", { class: "hud" }, [
+          game.questionSeconds ? questionClockNode(api, state) : null,
           api.el("span", { text: "კარი " + (state.index + 1) + " / " + state.rounds.length }),
           api.el("span", { class: "hearts", text: "♥".repeat(state.lives) + "♡".repeat(maxLives - state.lives) }),
-        ]),
+        ].filter(Boolean)),
         api.el("div", { class: "prompt center", text: round.scene }),
         doors,
         api.el("p", { class: "feedback", text: "" })
       );
+      if (game.questionSeconds) runQuestionClock(stage, state);
     }
 
     function pick(door, text, round) {
       if (state.lock) return;
+      if (game.questionSeconds) stopClock();
       state.lock = true;
       const buttons = stage.querySelectorAll(".choice");
       const feedback = stage.querySelector(".feedback");
@@ -1548,6 +1646,8 @@
       clean: true,
       order: [],
       lock: false,
+      left: 0,
+      expired: false,
       over: "",
     };
     const stage = api.el("section", { class: "stage" });
@@ -1561,6 +1661,7 @@
     }
 
     function drawEnd() {
+      stopClock();
       const title = state.over === "lives" ? "სიცოცხლე გაგითავდა." : "ყოჩაღ! კიბე ბოლომდე ავედი.";
       stage.replaceChildren(
         api.el("p", { class: "eyebrow", text: game.say }),
@@ -1596,13 +1697,15 @@
       });
       stage.replaceChildren(
         api.el("p", { class: "say-line", text: game.say }),
+        ...(game.questionSeconds ? [questionTimeBanner(api, state)] : []),
         api.el("div", { class: "hud" }, [
+          game.questionSeconds ? questionClockNode(api, state) : null,
           api.el("span", { text: "კიბე " + (state.index + 1) + " / " + state.rounds.length }),
           api.el("span", { class: "hearts", text: "♥".repeat(state.lives) + "♡".repeat(maxLives - state.lives) }),
-        ]),
+        ].filter(Boolean)),
         slots,
         tiles,
-        api.el("p", { class: "feedback", text: note || "" })
+        api.el("p", { class: "feedback", text: note || (state.expired ? "დრო გავიდა." : "") })
       );
     }
 
@@ -1612,13 +1715,18 @@
         state.step += 1;
         if (state.step === round.steps.length) {
           if (state.clean) state.score += 1;
+          if (game.questionSeconds) stopClock();
           state.lock = true;
           tile.classList.add("good");
           window.setTimeout(() => {
             state.index += 1;
             state.lock = false;
-            if (state.index < state.rounds.length) beginRound();
-            draw(state.index < state.rounds.length ? "" : "");
+            if (state.index < state.rounds.length) {
+              beginRound();
+              if (game.questionSeconds) resetQuestionClock(state, game.questionSeconds);
+            }
+            draw("");
+            if (game.questionSeconds && state.index < state.rounds.length) runQuestionClock(stage, state);
           }, 450);
           draw("კიბე აწყობილია.");
           return;
@@ -1639,7 +1747,9 @@
     }
 
     beginRound();
+    if (game.questionSeconds) resetQuestionClock(state, game.questionSeconds);
     draw("");
+    if (game.questionSeconds) runQuestionClock(stage, state);
   }
 
   function topBar(api, game) {
