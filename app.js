@@ -35,7 +35,152 @@
     go("#/" + set.para + "/" + set.level + "/all");
   }
 
+  function tile(text, tone) {
+    return el("span", { class: "tile" + (tone ? " " + tone : ""), text: text == null ? "" : String(text) });
+  }
+
+  function numberTiles(text, lastTone) {
+    const chars = String(text).split("");
+    return el("span", { class: "digits" }, chars.map((char, index) => tile(char, index === chars.length - 1 ? lastTone : "")));
+  }
+
+  function swatch(tone, label) {
+    return el("span", { class: "swatch " + tone }, [el("i"), label]);
+  }
+
+  function figure(kids) {
+    return el("div", { class: "figure" }, kids);
+  }
+
+  function cueBox(cue) {
+    const marked = cue.mark == null ? "" : String(cue.mark);
+    const evenTone = "02468".includes(marked) ? "teal" : "coral";
+    let body = null;
+    if (cue.kind === "beads" && cue.show) {
+      body = figure([
+        numberTiles(cue.show, evenTone),
+        swatch("teal", "ლუწი"),
+        swatch("coral", "კენტი"),
+      ]);
+    } else if (cue.kind === "beads" && cue.slot === "even") {
+      body = figure([
+        el("span", { class: "digits" }, [tile(""), tile("", "teal")]),
+        swatch("teal", "მეორე ციფრი ლუწია"),
+      ]);
+    } else if (cue.kind === "beads" && cue.slot === "odd") {
+      body = figure([
+        tile("", "coral"),
+        swatch("coral", "კენტი"),
+        el("span", { class: "digits" }, ["9", "7", "5", "3", "1"].map((digit) => tile(digit, "coral"))),
+      ]);
+    } else if (cue.kind === "chips" && marked) {
+      const allowed = cue.digits.map(String);
+      body = figure([
+        el("span", { class: "fig-label", text: "ბოლო" }),
+        tile(marked, allowed.includes(marked) ? "gold" : "coral"),
+        el("span", { class: "fig-label", text: "შეიძლება" }),
+        el("span", { class: "digits" }, cue.digits.map((digit) => tile(digit, "gold"))),
+      ]);
+    } else if (cue.kind === "chips") {
+      body = figure([
+        el("span", { class: "fig-label", text: "ბოლო ციფრი" }),
+        el("span", { class: "digits" }, cue.digits.map((digit) => tile(digit, "gold"))),
+      ]);
+    } else if (cue.kind === "tiles") {
+      const bits = [];
+      cue.digits.forEach((digit, index) => {
+        if (index) bits.push(el("span", { class: "sign", text: "+" }));
+        bits.push(tile(digit, index % 2 ? "coral" : "teal"));
+      });
+      bits.push(el("span", { class: "sign", text: "→" }));
+      bits.push(tile("?", "blank"));
+      body = figure([el("span", { class: "fig-label", text: "შეკრიბე" }), el("span", { class: "digits" }, bits)]);
+    } else if (cue.kind === "dots") {
+      const stones = [];
+      for (let n = 1; n <= cue.n; n += 1) stones.push(tile(n, "plain"));
+      body = figure([el("span", { class: "fig-label", text: cue.tag || "1-იდან ნახე" }), el("span", { class: "digits" }, stones)]);
+    } else if (cue.kind === "words") {
+      body = figure(cue.words.map((word, index) => el("span", { class: "ticket " + (index % 2 ? "coral" : "teal"), text: word })));
+    } else if (cue.kind === "arrow") {
+      body = figure([
+        tile(cue.from, "ink"),
+        el("span", { class: "sign", text: "→" }),
+        tile("", "blank"),
+      ]);
+    } else if (cue.kind === "groups") {
+      const colors = ["teal", "coral", "gold", "violet", "blue"];
+      const packs = [];
+      for (let group = 0; group < cue.groups; group += 1) {
+        const dots = [];
+        for (let n = 0; n < cue.each; n += 1) dots.push(el("i"));
+        packs.push(el("span", { class: "bunch " + colors[group % colors.length] }, dots));
+      }
+      body = figure([el("span", { class: "fig-label", text: "დათვალე" }), el("span", { class: "bunches" }, packs)]);
+    } else if (cue.kind === "pair") {
+      body = figure([
+        el("span", { class: "ticket teal", text: cue.left }),
+        el("span", { class: "sign", text: "?" }),
+        el("span", { class: "ticket coral", text: cue.right }),
+      ]);
+    } else if (cue.kind === "parts") {
+      body = figure([el("span", { class: "digits" }, cue.parts.map((part, index) => tile(part, ["teal", "gold", "coral", "ink"][index % 4])))]);
+    } else if (cue.kind === "cards") {
+      body = figure([
+        el("span", { class: "fig-label", text: "პატარიდან" }),
+        el("span", { class: "digits" }, cue.digits.map((digit, index) => tile(digit, ["coral", "gold", "teal", "violet"][index % 4]))),
+      ]);
+    } else if (cue.kind === "ends") {
+      body = figure([
+        el("span", { class: "ball small" }, [el("b", { text: "პატარა" })]),
+        el("span", { class: "ball big" }, [el("b", { text: "დიდი" })]),
+      ]);
+    } else if (cue.kind === "sums") {
+      const rows = cue.rows.map((digits, rowIndex) => {
+        const bits = [el("span", { class: "fig-label", text: cue.names[rowIndex] })];
+        digits.forEach((digit, index) => {
+          if (index) bits.push(el("span", { class: "sign", text: "+" }));
+          bits.push(tile(digit, rowIndex % 2 ? "coral" : "teal"));
+        });
+        bits.push(el("span", { class: "sign", text: "→" }));
+        bits.push(tile("?", "blank"));
+        return el("span", { class: "digits" }, bits);
+      });
+      body = figure(rows);
+    } else if (cue.kind === "half") {
+      body = figure([
+        el("span", { class: "fig-label", text: "შუაზე" }),
+        el("span", { class: "split" }, [el("i"), el("b", { text: "÷2" }), el("i")]),
+      ]);
+    }
+    return el("div", { class: "cue" }, [body]);
+  }
+
+  function pupilSheet(set, item) {
+    const face = el("div", { class: "face" }, [
+      item.task ? el("div", { class: "task", text: item.task }) : null,
+      item.say ? el("p", { class: "clue", text: item.say }) : null,
+      item.cue ? cueBox(item.cue) : null,
+      el("div", { class: "one-answer" }, [
+        el("div", { class: "one-rect" }),
+      ]),
+    ]);
+    const scenes = [
+      ["night", "assets/gf-night.jpg"],
+      ["falls", "assets/gf-falls.jpg"],
+      ["autumn", "assets/gf-autumn.jpg"],
+      ["lake", "assets/gf-lake.jpg"],
+      ["meadow", "assets/gf-meadow.jpg"],
+    ];
+    const scene = scenes[(item.n - 1) % scenes.length];
+    return el("article", { class: "sheet pupil " + scene[0] }, [
+      el("img", { class: "banner", src: scene[1], alt: "" }),
+      face,
+      el("img", { class: "banner flip", src: scene[1], alt: "" }),
+    ]);
+  }
+
   function sheet(set, item) {
+    if (set.pupil) return pupilSheet(set, item);
     const head = el("header", { class: "head" }, [
       el("div", {}, [
         el("p", { class: "brand", text: set.brand || "მათემატიკა · V კლასი" }),
@@ -107,13 +252,14 @@
       const easy = find(group.para, "easy");
       const hard = find(group.para, "hard");
       const lists = data.sets.filter((set) => set.para === group.para && set.list);
+      const pupils = data.sets.filter((set) => set.para === group.para && set.pupil);
       return el("section", { class: "card" }, [
         el("p", { class: "eyebrow", text: group.eyebrow }),
         el("h2", { text: easy.title }),
         el("p", { class: "about", text: easy.about }),
         levelRow(easy),
         levelRow(hard),
-      ].concat(lists.map(listRow)).concat([
+      ].concat(pupils.map(levelRow)).concat(lists.map(listRow)).concat([
         gameRow(group.para),
       ]));
     });
@@ -338,7 +484,7 @@
   document.addEventListener("keydown", (event) => {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     if (event.target.closest("input, textarea, select, button")) return;
-    const match = (location.hash || "").match(/^#\/(\d+)\/(easy|hard|third)\/(\d+)$/);
+    const match = (location.hash || "").match(/^#\/(\d+)\/(easy|hard|third|shota)\/(\d+)$/);
     if (!match) return;
     const set = find(match[1], match[2]);
     const n = parseInt(match[3], 10);
