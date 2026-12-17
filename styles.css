@@ -134,6 +134,7 @@ h1 {
 }
 
 .tag.easy, .tag.shota { color: var(--easy); }
+.tag.journal { color: #7a4324; }
 .tag.hard { color: var(--hard); }
 .tag.third, .tag.plus { color: var(--third); }
 
@@ -406,6 +407,25 @@ h1 {
   object-fit: cover;
   object-position: center 42%;
 }
+
+.sheet.pupil .scene-tag {
+  display: inline-block;
+  margin: 0 0 3mm;
+  padding: 1mm 4mm 1.3mm;
+  border: 2.5px solid #243044;
+  border-radius: 999px;
+  background: #fffdf8;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  transform: rotate(-2deg);
+}
+
+.sheet.pupil.night .scene-tag { background: #2c1654; color: #ffe58a; border-color: #ffe58a; }
+.sheet.pupil.falls .scene-tag { background: #e4572e; color: #fff8e8; border-color: #7a2e12; }
+.sheet.pupil.autumn .scene-tag { background: #c4511a; color: #fff6e8; border-color: #6d2a0e; }
+.sheet.pupil.lake .scene-tag { background: #157a9c; color: #f3fbff; border-color: #0c4256; }
+.sheet.pupil.meadow .scene-tag { background: #3c8c32; color: #f4ffe9; border-color: #1d4d18; }
 .sheet.pupil .banner.flip {
   object-position: center 42%;
 }
@@ -693,6 +713,191 @@ h1 {
   background: white;
 }
 
+.sheet.journal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 250mm;
+  padding: 24mm 16mm 12mm;
+  color: #2a1a12;
+  background: #f3e6c4 url("assets/jback-1.jpg") center / cover no-repeat;
+  border: 3px solid rgba(74, 36, 16, 0.55);
+  box-shadow: inset 0 0 0 7px rgba(120, 72, 32, 0.12), inset 0 0 36px rgba(70, 36, 14, 0.2);
+  font-family: "Noto Serif Georgian", "Noto Sans Georgian", serif;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.sheet.journal .grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  mix-blend-mode: multiply;
+}
+
+.sheet.journal .grain svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sheet.journal.stain-1 { background-image: url("assets/jback-1.jpg"); }
+.sheet.journal.stain-2 { background-image: url("assets/jback-2.jpg"); }
+.sheet.journal.stain-3 { background-image: url("assets/jback-3.jpg"); }
+
+.sheet.journal .journal-kicker {
+  position: relative;
+  margin: 0;
+  text-align: center;
+  color: #8e2f24;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.sheet.journal .journal-title {
+  position: relative;
+  margin: 1mm auto 4mm;
+  text-align: center;
+  color: #8e2f24;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  transform: rotate(-1.1deg);
+  text-shadow: 0 0 8px #f4e7c8, 0 0 3px #f4e7c8;
+  background: radial-gradient(ellipse at 50% 42%, rgba(244, 231, 200, 0.96) 0 38%, rgba(244, 231, 200, 0.72) 56%, transparent 78%);
+}
+
+.sheet.journal .journal-title::after {
+  content: "";
+  display: block;
+  width: 42%;
+  height: 7px;
+  margin: 1.5mm auto 0;
+  background:
+    radial-gradient(ellipse at 10% 50%, transparent 40%, #8e2f24 42%, #8e2f24 58%, transparent 60%),
+    radial-gradient(ellipse at 30% 50%, transparent 40%, #8e2f24 42%, #8e2f24 58%, transparent 60%),
+    radial-gradient(ellipse at 50% 50%, transparent 40%, #8e2f24 42%, #8e2f24 58%, transparent 60%),
+    radial-gradient(ellipse at 70% 50%, transparent 40%, #8e2f24 42%, #8e2f24 58%, transparent 60%),
+    radial-gradient(ellipse at 90% 50%, transparent 40%, #8e2f24 42%, #8e2f24 58%, transparent 60%);
+}
+
+.sheet.journal .sketch {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: min(162mm, 100%);
+  margin: 1mm auto 0;
+}
+
+.sheet.journal .sketch img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 82mm;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 78%, transparent 96%);
+  mask-image: radial-gradient(ellipse at center, #000 78%, transparent 96%);
+}
+
+.sheet.journal .ink-tag {
+  position: absolute;
+  top: 6%;
+  right: 4%;
+  color: #7a4324;
+  font-size: 22px;
+  font-weight: 700;
+  transform: rotate(-8deg);
+  border-bottom: 2px solid #7a4324;
+}
+
+.sheet.journal .sketch.hand3 .ink-tag {
+  top: 46%;
+  right: auto;
+  left: 42%;
+  font-size: 58px;
+  line-height: 1;
+  border: 0;
+  transform: rotate(-6deg);
+}
+
+.sheet.journal .splatter {
+  position: absolute;
+  width: 18mm;
+  height: 18mm;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(138, 28, 22, 0.55) 0 2px, transparent 3px),
+    radial-gradient(circle at 60% 45%, rgba(138, 28, 22, 0.4) 0 5px, transparent 6px),
+    radial-gradient(circle at 40% 70%, rgba(138, 28, 22, 0.35) 0 3px, transparent 4px);
+}
+
+.sheet.journal .sketch-caption {
+  position: relative;
+  margin: 0;
+  text-align: center;
+  color: #7a4324;
+  font-size: 22px;
+  font-weight: 700;
+  transform: rotate(-1deg);
+}
+
+.sheet.journal .task {
+  position: relative;
+  margin-top: 6mm;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-shadow: 0 0 8px #f4e7c8, 0 0 3px #f4e7c8;
+}
+
+.sheet.journal .journal-note {
+  position: relative;
+  align-self: center;
+  margin: 5mm 0 0;
+  max-width: 148mm;
+  padding: 2.5mm 5mm;
+  color: #7a4324;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  border: 2px solid #7a4324;
+  border-radius: 46% 40% 48% 42%;
+  transform: rotate(-0.6deg);
+}
+
+.sheet.journal .journal-write {
+  position: relative;
+  margin-top: auto;
+  padding-top: 8mm;
+}
+
+.sheet.journal .journal-write span {
+  display: block;
+  margin-bottom: 2mm;
+  color: #7a4324;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.sheet.journal .journal-write i {
+  display: block;
+  height: 14mm;
+  border-bottom: 2px solid #2a1a12;
+  font-style: normal;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent,
+    transparent 6.5mm,
+    rgba(42, 26, 18, 0.35) 6.7mm
+  );
+}
+
 .key {
   width: min(190mm, calc(100% - 24px));
   margin: 16px auto 40px;
@@ -970,6 +1175,7 @@ h1 {
   html, body { background: white; }
   .noprint { display: none !important; }
   .sheet.pupil { min-height: 0; }
+  .sheet.journal { min-height: 250mm; padding: 12mm; }
   .sheet {
     width: auto;
     min-height: 0;

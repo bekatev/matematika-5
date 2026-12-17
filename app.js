@@ -157,6 +157,7 @@
 
   function pupilSheet(set, item) {
     const face = el("div", { class: "face" }, [
+      item.tag ? el("p", { class: "scene-tag", text: item.tag }) : null,
       item.task ? el("div", { class: "task", text: item.task }) : null,
       item.say ? el("p", { class: "clue", text: item.say }) : null,
       item.cue ? cueBox(item.cue) : null,
@@ -164,22 +165,56 @@
         el("div", { class: "one-rect" }),
       ]),
     ]);
-    const scenes = [
-      ["night", "assets/gf-night.jpg"],
-      ["falls", "assets/gf-falls.jpg"],
-      ["autumn", "assets/gf-autumn.jpg"],
-      ["lake", "assets/gf-lake.jpg"],
-      ["meadow", "assets/gf-meadow.jpg"],
-    ];
-    const scene = scenes[(item.n - 1) % scenes.length];
-    return el("article", { class: "sheet pupil " + scene[0] }, [
-      el("img", { class: "banner", src: scene[1], alt: "" }),
+    const scenes = {
+      night: "assets/gf-night.jpg",
+      falls: "assets/gf-falls.jpg",
+      autumn: "assets/gf-autumn.jpg",
+      lake: "assets/gf-lake.jpg",
+      meadow: "assets/gf-meadow.jpg",
+    };
+    const order = ["night", "falls", "autumn", "lake", "meadow"];
+    const key = scenes[item.scene] ? item.scene : order[(item.n - 1) % order.length];
+    const src = item.art || scenes[key];
+    return el("article", { class: "sheet pupil " + key }, [
+      el("img", { class: "banner", src: src, alt: "" }),
       face,
-      el("img", { class: "banner flip", src: scene[1], alt: "" }),
+      el("img", { class: "banner flip", src: src, alt: "" }),
+    ]);
+  }
+
+  function ink(markup, className) {
+    const wrap = el("div", { class: className });
+    wrap.innerHTML = markup;
+    return wrap;
+  }
+
+  function journalSketch(item) {
+    return el("div", { class: "sketch" }, [
+      el("img", { src: item.art, alt: "" }),
+    ]);
+  }
+
+  function journalSheet(set, item) {
+    const grainId = "grain" + item.n;
+    return el("article", { class: "sheet journal stain-" + ((item.n % 3) + 1) }, [
+      ink(
+        "<svg viewBox='0 0 120 120' preserveAspectRatio='none'><filter id='" + grainId + "'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/></filter><rect width='120' height='120' filter='url(#" + grainId + ")'/></svg>",
+        "grain"
+      ),
+      el("p", { class: "journal-kicker", text: "ჩანაწერი " + item.n }),
+      el("h2", { class: "journal-title", text: item.title }),
+      journalSketch(item),
+      item.caption ? el("p", { class: "sketch-caption", text: item.caption }) : null,
+      el("div", { class: "task", text: item.task }),
+      item.say ? el("p", { class: "journal-note", text: item.say }) : null,
+      el("div", { class: "journal-write" }, [
+        el("i"),
+      ]),
     ]);
   }
 
   function sheet(set, item) {
+    if (set.journal) return journalSheet(set, item);
     if (set.pupil) return pupilSheet(set, item);
     const head = el("header", { class: "head" }, [
       el("div", {}, [
@@ -484,7 +519,7 @@
   document.addEventListener("keydown", (event) => {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     if (event.target.closest("input, textarea, select, button")) return;
-    const match = (location.hash || "").match(/^#\/(\d+)\/(easy|hard|third|shota)\/(\d+)$/);
+    const match = (location.hash || "").match(/^#\/(\d+)\/(easy|hard|third|shota|journal)\/(\d+)$/);
     if (!match) return;
     const set = find(match[1], match[2]);
     const n = parseInt(match[3], 10);
