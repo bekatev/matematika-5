@@ -276,7 +276,7 @@
 
   function bar(set, extra) {
     const home = button("მთავარი", {}, () => go("#/"));
-    const title = el("span", { class: "where", text: "§" + set.para + " · " + set.kicker });
+    const title = el("span", { class: "where", text: set.intro ? "II წიგნი · შესავალი" : "§" + set.para + " · " + set.kicker });
     return el("div", { class: "bar noprint" }, [
       el("div", { class: "bar-inner" }, [home, title].concat(extra || [])),
     ]);
@@ -338,6 +338,7 @@
         " · ",
         el("a", { href: "prezentacia-II-3.html" }, ["§3 წრეწირი"]),
       ]),
+      el("div", { class: "cards" }, [introCard()]),
       el("div", { class: "cards" }, cardsFor(book2)),
     ]));
   }
@@ -369,6 +370,24 @@
     return el("div", {}, rows);
   }
 
+  function introCard() {
+    const set = find("0", "intro");
+    if (!set) return null;
+    return el("section", { class: "card" }, [
+      el("p", { class: "eyebrow", text: "II წიგნი · შესავალი" }),
+      el("h2", { text: "შესავალი" }),
+      el("p", { class: "about", text: "ერთი ფურცელი. ზემოთ სახელი, გვარი და თარიღი." }),
+      el("div", { class: "row" }, [
+        el("span", { class: "tag easy", text: "1 ფურცელი" }),
+        button("გახსნა", {}, () => go("#/0/intro")),
+        button("ბეჭდვა", { class: "solid" }, () => {
+          sessionStorage.setItem("autoprint", "1");
+          go("#/0/intro");
+        }),
+      ]),
+    ]);
+  }
+
   function levelRow(set) {
     return el("div", { class: "row" }, [
       el("span", { class: "tag " + set.level, text: set.kicker + " · " + set.items.length }),
@@ -386,6 +405,45 @@
         go("#/" + set.para + "/" + set.level);
       }),
     ]);
+  }
+
+  function lined(count, className) {
+    const box = el("div", { class: className || "scratch" });
+    for (let i = 0; i < count; i += 1) box.append(el("div", { class: "rule" }));
+    return box;
+  }
+
+  function introSheet(set) {
+    const letters = ["ა", "ბ", "გ", "დ", "ე"];
+    const meta = el("div", { class: "intro-meta" }, [
+      el("div", {}, ["სახელი", el("span")]),
+      el("div", {}, ["გვარი", el("span")]),
+      el("div", {}, ["თარიღი", el("span")]),
+    ]);
+    const blocks = set.items.map((item) => el("section", { class: "intro-item" }, [
+      el("h2", {}, [item.n + ". " + item.say]),
+    ].concat((item.parts || []).map((part, index) => el("div", { class: "intro-part" }, [
+      el("p", { class: "intro-expr" }, [letters[index] + ") " + part]),
+      lined(item.lines, "scratch intro-scratch"),
+    ])))));
+    return el("article", { class: "sheet intro-sheet" }, [meta].concat(blocks));
+  }
+
+  function renderIntro(set) {
+    document.title = "II წიგნი · შესავალი";
+    const tools = [
+      button("ბეჭდვა", { class: "solid" }, () => window.print()),
+    ];
+    app.replaceChildren(
+      bar(set, tools),
+      el("div", { class: "pile" }, [introSheet(set)])
+    );
+    if (sessionStorage.getItem("autoprint") === "1") {
+      sessionStorage.removeItem("autoprint");
+      const print = () => setTimeout(() => window.print(), 150);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(print);
+      else print();
+    }
   }
 
   function listSheet(set) {
@@ -499,6 +557,11 @@
     const set = find(parts[0], parts[1]);
     if (!set) {
       renderMissing();
+      return;
+    }
+    if (set.intro) {
+      renderIntro(set);
+      window.scrollTo(0, 0);
       return;
     }
     if (set.list) {

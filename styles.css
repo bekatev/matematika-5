@@ -369,6 +369,52 @@ h1 {
   border-bottom: 1px solid #b9b2a6;
 }
 
+.sheet.intro-sheet {
+  padding: 22mm 24mm 18mm;
+  page: intro;
+}
+
+.intro-meta {
+  display: grid;
+  grid-template-columns: 1.4fr 1.4fr 0.9fr;
+  gap: 8mm;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.intro-meta span {
+  display: block;
+  height: 8mm;
+  margin-top: 1mm;
+  border-bottom: 1.5px solid #111;
+}
+
+.intro-item {
+  margin-top: 5mm;
+}
+
+.intro-item h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.intro-expr {
+  margin: 2mm 0 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.intro-scratch {
+  margin-top: 0;
+}
+
+.intro-scratch .rule {
+  height: 8mm;
+}
+
 .answer {
   margin: 6mm 0 0;
   font-size: 22px;
@@ -1169,6 +1215,11 @@ h1 {
 @page {
   size: A4;
   margin: 12mm;
+}
+
+@page intro {
+  size: A4;
+  margin: 22mm 24mm 18mm;
 }
 
 @media print {
