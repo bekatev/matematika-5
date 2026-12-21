@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>შესავალი · დაფის სავარჯიშოები</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&family=Noto+Serif+Georgian:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1c2430; --muted: #5e6872; --paper: #f6f1e7; --card: #fffdf9; --line: #eadfce;
+  --maroon: #8e2f3c; --teal: #0f7a6e; --gold: #d99a16;
+  --shadow: 0 14px 40px rgba(48, 32, 18, 0.08);
+  --serif: "Noto Serif Georgian", Sylfaen, sans-serif;
+  --sans: "Noto Sans Georgian", Sylfaen, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); overflow: hidden; }
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 6px; background: #e7dccb; z-index: 30; }
+.progress > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--maroon), #e15a42); transition: width .35s ease; }
+.slide { display: none; height: 100vh; height: 100dvh; padding: 36px 92px 78px; }
+.slide.active { display: flex; }
+.wrap { width: min(1040px, 100%); margin: auto; display: flex; flex-direction: column; gap: 18px; }
+.mark { font-family: var(--serif); font-weight: 700; color: var(--teal); margin: 0; }
+.eyebrow { margin: 0; color: var(--maroon); font-weight: 700; font-size: 1.15rem; }
+h1, h2 { font-family: var(--serif); margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
+h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+.lead { margin: 0; color: var(--muted); font-size: 1.25rem; max-width: 40rem; }
+.problem { margin: 0; font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; line-height: 1.25; }
+.ask { margin: 0; font-size: clamp(1.3rem, 2.4vw, 1.8rem); font-weight: 700; }
+.btn { font-family: inherit; cursor: pointer; border: 0; background: var(--maroon); color: white; font-weight: 700; font-size: 1.05rem; padding: 12px 18px; border-radius: 999px; align-self: flex-start; }
+.answer { display: none; margin: 0; background: #e7f5f2; border-left: 6px solid var(--teal); border-radius: 14px; padding: 14px 18px; font-size: clamp(1.3rem, 2.4vw, 1.9rem); font-weight: 700; color: var(--teal); }
+.slide.revealed .answer { display: block; }
+.slide.revealed .btn { display: none; }
+.footer { position: fixed; left: 0; right: 0; bottom: 0; height: 58px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px 0 78px; background: rgba(246,241,231,.94); border-top: 1px solid var(--line); z-index: 25; color: var(--muted); }
+.footer b { color: var(--ink); }
+.dots { display: flex; gap: 6px; flex-wrap: wrap; max-width: 42vw; }
+.dot { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: #d9cdb8; cursor: pointer; }
+.dot.on { background: var(--maroon); transform: scale(1.25); }
+.edge { position: fixed; top: 50%; transform: translateY(-50%); z-index: 26; width: 52px; height: 84px; border: 0; border-radius: 16px; background: rgba(255,255,255,.75); font-size: 2.4rem; cursor: pointer; box-shadow: var(--shadow); }
+.edge.prev { left: 14px; } .edge.next { right: 14px; }
+.edge:disabled { opacity: .25; cursor: default; }
+@media (max-width: 900px) {
+  .slide { padding: 24px 64px 72px; }
+}
+</style>
+</head>
+<body>
+<div class="progress"><span id="bar"></span></div>
+
+<section class="slide active" data-name="სათაური">
+  <div class="wrap">
+    <p class="mark">მათემატიკა · II წიგნი · შესავალი</p>
+    <h1>დაფის<br>სავარჯიშოები</h1>
+    <p class="lead">12 სავარჯიშო. ჯერ დაფაზე ვხსნით, მერე ბავშვები ხსნიან. პასუხი ღილაკით ჩანს.</p>
+  </div>
+</section>
+
+<section class="slide" data-name="1">
+  <div class="wrap">
+    <p class="eyebrow">1 / 12 · იპოვე x</p>
+    <p class="problem">5x + 2 = 17</p>
+    <p class="ask">x რამდენია?</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">x = 3</p>
+  </div>
+</section>
+<section class="slide" data-name="2">
+  <div class="wrap">
+    <p class="eyebrow">2 / 12 · იპოვე x</p>
+    <p class="problem">3x + 4 = 19</p>
+    <p class="ask">x რამდენია?</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">x = 5</p>
+  </div>
+</section>
+<section class="slide" data-name="3">
+  <div class="wrap">
+    <p class="eyebrow">3 / 12 · იპოვე x</p>
+    <p class="problem">2x + 7 = 21</p>
+    <p class="ask">x რამდენია?</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">x = 7</p>
+  </div>
+</section>
+<section class="slide" data-name="4">
+  <div class="wrap">
+    <p class="eyebrow">4 / 12 · იპოვე x</p>
+    <p class="problem">6x + 1 = 25</p>
+    <p class="ask">x რამდენია?</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">x = 4</p>
+  </div>
+</section>
+<section class="slide" data-name="5">
+  <div class="wrap">
+    <p class="eyebrow">5 / 12 · გამყოფი და ჯერადი</p>
+    <p class="problem">36</p>
+    <p class="ask">დაწერე ყველა გამყოფი და 6 ჯერადი.</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">გამყოფები: 1, 2, 3, 4, 6, 9, 12, 18, 36.<br>ჯერადები: 36, 72, 108, 144, 180, 216.</p>
+  </div>
+</section>
+<section class="slide" data-name="6">
+  <div class="wrap">
+    <p class="eyebrow">6 / 12 · გამყოფი და ჯერადი</p>
+    <p class="problem">28</p>
+    <p class="ask">დაწერე ყველა გამყოფი და 6 ჯერადი.</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">გამყოფები: 1, 2, 4, 7, 14, 28.<br>ჯერადები: 28, 56, 84, 112, 140, 168.</p>
+  </div>
+</section>
+<section class="slide" data-name="7">
+  <div class="wrap">
+    <p class="eyebrow">7 / 12 · გამყოფი და ჯერადი</p>
+    <p class="problem">45</p>
+    <p class="ask">დაწერე ყველა გამყოფი და 6 ჯერადი.</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">გამყოფები: 1, 3, 5, 9, 15, 45.<br>ჯერადები: 45, 90, 135, 180, 225, 270.</p>
+  </div>
+</section>
+<section class="slide" data-name="8">
+  <div class="wrap">
+    <p class="eyebrow">8 / 12 · გამყოფი და ჯერადი</p>
+    <p class="problem">54</p>
+    <p class="ask">დაწერე ყველა გამყოფი და 6 ჯერადი.</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">გამყოფები: 1, 2, 3, 6, 9, 18, 27, 54.<br>ჯერადები: 54, 108, 162, 216, 270, 324.</p>
+  </div>
+</section>
+<section class="slide" data-name="9">
+  <div class="wrap">
+    <p class="eyebrow">9 / 12 · გაამარტივე</p>
+    <p class="problem">5a + 3b + 7a + 2b</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">12a + 5b</p>
+  </div>
+</section>
+<section class="slide" data-name="10">
+  <div class="wrap">
+    <p class="eyebrow">10 / 12 · გაამარტივე</p>
+    <p class="problem">6k + 4 + 3k + 9</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">9k + 13</p>
+  </div>
+</section>
+<section class="slide" data-name="11">
+  <div class="wrap">
+    <p class="eyebrow">11 / 12 · გაამარტივე</p>
+    <p class="problem">4m + 2 + 5m + 8</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">9m + 10</p>
+  </div>
+</section>
+<section class="slide" data-name="12">
+  <div class="wrap">
+    <p class="eyebrow">12 / 12 · გაამარტივე</p>
+    <p class="problem">2a + 5b + 6a + b</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">8a + 6b</p>
+  </div>
+</section>
+
+<button class="edge prev" id="prev" type="button" aria-label="წინა">‹</button>
+<button class="edge next" id="next" type="button" aria-label="შემდეგი">›</button>
+<footer class="footer">
+  <span><b id="footName">სათაური</b></span>
+  <div class="dots" id="dots"></div>
+  <span id="footCount">1 / 13</span>
+</footer>
+<script>
+const slides = [...document.querySelectorAll(".slide")];
+const bar = document.getElementById("bar");
+const footName = document.getElementById("footName");
+const footCount = document.getElementById("footCount");
+const dots = document.getElementById("dots");
+const prevBtn = document.getElementById("prev");
+const nextBtn = document.getElementById("next");
+let index = 0;
+slides.forEach((slide, i) => {
+  const dot = document.createElement("button");
+  dot.className = "dot";
+  dot.type = "button";
+  dot.setAttribute("aria-label", slide.dataset.name);
+  dot.addEventListener("click", (e) => { e.stopPropagation(); show(i); });
+  dots.appendChild(dot);
+  const btn = slide.querySelector(".btn");
+  if (btn) btn.addEventListener("click", (e) => { e.stopPropagation(); slide.classList.add("revealed"); });
+});
+function show(i) {
+  index = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, n) => {
+    s.classList.toggle("active", n === index);
+    if (n !== index) s.classList.remove("revealed");
+  });
+  footName.textContent = slides[index].dataset.name;
+  footCount.textContent = (index + 1) + " / " + slides.length;
+  bar.style.width = ((index + 1) / slides.length * 100) + "%";
+  [...dots.children].forEach((d, n) => d.classList.toggle("on", n === index));
+  prevBtn.disabled = index === 0;
+  nextBtn.disabled = index === slides.length - 1;
+}
+prevBtn.addEventListener("click", (e) => { e.stopPropagation(); show(index - 1); });
+nextBtn.addEventListener("click", (e) => { e.stopPropagation(); show(index + 1); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); show(index + 1); }
+  else if (e.key === "ArrowLeft" || e.key === "PageUp" || e.key === "Backspace") { e.preventDefault(); show(index - 1); }
+  else if (e.key === "Home") show(0);
+  else if (e.key === "End") show(slides.length - 1);
+  else if (e.key === "p" || e.key === "P") slides[index].classList.add("revealed");
+  else if (e.key === "f" || e.key === "F") {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  }
+});
+show(0);
+</script>
+</body>
+</html>

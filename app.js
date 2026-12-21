@@ -339,6 +339,10 @@
         el("a", { href: "prezentacia-II-3.html" }, ["§3 წრეწირი"]),
       ]),
       el("div", { class: "cards" }, [introCard()]),
+      el("p", { class: "hint" }, [
+        "დაფის სავარჯიშოები: ",
+        el("a", { href: "prezentacia-intro.html" }, ["12 სავარჯიშო შესავლის თემაზე"]),
+      ]),
       el("div", { class: "cards" }, cardsFor(book2)),
     ]));
   }
