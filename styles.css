@@ -415,6 +415,25 @@ h1 {
   height: 8mm;
 }
 
+.sheet.intro-compact {
+  padding: 14mm 16mm 12mm;
+  page: introcompact;
+}
+
+.intro-compact .intro-item {
+  margin-top: 2.4mm;
+}
+
+.intro-compact .intro-item h2,
+.intro-compact .intro-expr,
+.intro-compact .intro-meta {
+  font-size: 16px;
+}
+
+.intro-compact .intro-scratch .rule {
+  height: 6mm;
+}
+
 .answer {
   margin: 6mm 0 0;
   font-size: 22px;
@@ -1222,11 +1241,17 @@ h1 {
   margin: 22mm 24mm 18mm;
 }
 
+@page introcompact {
+  size: A4;
+  margin: 10mm 12mm 8mm;
+}
+
 @media print {
   html, body { background: white; }
   .noprint { display: none !important; }
   .sheet.pupil { min-height: 0; }
   .sheet.journal { min-height: 250mm; padding: 12mm; }
+  .sheet.intro-compact { padding: 0; }
   .sheet {
     width: auto;
     min-height: 0;

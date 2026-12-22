@@ -276,7 +276,7 @@
 
   function bar(set, extra) {
     const home = button("მთავარი", {}, () => go("#/"));
-    const title = el("span", { class: "where", text: set.intro ? "II წიგნი · შესავალი" : "§" + set.para + " · " + set.kicker });
+    const title = el("span", { class: "where", text: set.intro ? "II წიგნი · " + set.kicker : "§" + set.para + " · " + set.kicker });
     return el("div", { class: "bar noprint" }, [
       el("div", { class: "bar-inner" }, [home, title].concat(extra || [])),
     ]);
@@ -319,6 +319,10 @@
       el("h1", { text: "სავარჯიშოები" }),
       el("p", { class: "lede", text: "თითო გვერდზე თითო სავარჯიშოა. ინსტრუქცია ერთი მოკლე წინადადებაა. ფურცელი საიტიდანვე იბეჭდება." }),
       el("p", { class: "lede", text: "პირველ ფურცელზე მოსწავლე პირდაპირ აკეთებს ნაბიჯს. მეორეზე შედეგი უკვე წერია და რიცხვამდე ორი ან სამი ნაბიჯით უნდა დაბრუნდეს. რთული ამოცანები ორ სიადაა: მესამე და მესამე+." }),
+      el("p", { class: "hint" }, [
+        "დაფის სავარჯიშოები: ",
+        el("a", { href: "prezentacia-intro.html" }, ["60 სავარჯიშო დაფაზე"]),
+      ]),
       el("h2", { text: "I წიგნი" }),
       el("p", { class: "hint" }, [
         "§13-ის პრეზენტაცია: ",
@@ -338,10 +342,10 @@
         " · ",
         el("a", { href: "prezentacia-II-3.html" }, ["§3 წრეწირი"]),
       ]),
-      el("div", { class: "cards" }, [introCard()]),
+      el("div", { class: "cards" }, [introCard(), homeworkCard()]),
       el("p", { class: "hint" }, [
         "დაფის სავარჯიშოები: ",
-        el("a", { href: "prezentacia-intro.html" }, ["30 სავარჯიშო შესავლის თემაზე"]),
+        el("a", { href: "prezentacia-intro.html" }, ["60 სავარჯიშო დაფაზე"]),
       ]),
       el("div", { class: "cards" }, cardsFor(book2)),
     ]));
@@ -392,6 +396,24 @@
     ]);
   }
 
+  function homeworkCard() {
+    const set = find("0", "homework");
+    if (!set) return null;
+    return el("section", { class: "card" }, [
+      el("p", { class: "eyebrow", text: "II წიგნი · დავალება" }),
+      el("h2", { text: "დავალება" }),
+      el("p", { class: "about", text: "ერთი ფურცელი. ზემოთ სახელი, გვარი და თარიღი. 10 სავარჯიშო." }),
+      el("div", { class: "row" }, [
+        el("span", { class: "tag easy", text: "1 ფურცელი" }),
+        button("გახსნა", {}, () => go("#/0/homework")),
+        button("ბეჭდვა", { class: "solid" }, () => {
+          sessionStorage.setItem("autoprint", "1");
+          go("#/0/homework");
+        }),
+      ]),
+    ]);
+  }
+
   function levelRow(set) {
     return el("div", { class: "row" }, [
       el("span", { class: "tag " + set.level, text: set.kicker + " · " + set.items.length }),
@@ -424,17 +446,26 @@
       el("div", {}, ["გვარი", el("span")]),
       el("div", {}, ["თარიღი", el("span")]),
     ]);
-    const blocks = set.items.map((item) => el("section", { class: "intro-item" }, [
-      el("h2", {}, [item.n + ". " + item.say]),
-    ].concat((item.parts || []).map((part, index) => el("div", { class: "intro-part" }, [
-      el("p", { class: "intro-expr" }, [letters[index] + ") " + part]),
-      lined(item.lines, "scratch intro-scratch"),
-    ])))));
-    return el("article", { class: "sheet intro-sheet" }, [meta].concat(blocks));
+    const blocks = set.items.map((item) => {
+      const kids = [el("h2", {}, [item.n + ". " + item.say])];
+      if (item.parts) {
+        item.parts.forEach((part, index) => {
+          kids.push(el("div", { class: "intro-part" }, [
+            el("p", { class: "intro-expr" }, [letters[index] + ") " + part]),
+            lined(item.lines, "scratch intro-scratch"),
+          ]));
+        });
+      } else if (item.task) {
+        kids.push(el("p", { class: "intro-expr" }, [item.task]));
+        kids.push(lined(item.lines, "scratch intro-scratch"));
+      }
+      return el("section", { class: "intro-item" }, kids);
+    });
+    return el("article", { class: "sheet intro-sheet" + (set.compact ? " intro-compact" : "") }, [meta].concat(blocks));
   }
 
   function renderIntro(set) {
-    document.title = "II წიგნი · შესავალი";
+    document.title = "II წიგნი · " + set.kicker;
     const tools = [
       button("ბეჭდვა", { class: "solid" }, () => window.print()),
     ];

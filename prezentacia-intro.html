@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>შესავალი · დაფის სავარჯიშოები</title>
+<title>დაფის სავარჯიშოები · 60</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&family=Noto+Serif+Georgian:wght@700&display=swap" rel="stylesheet">
@@ -20,7 +20,7 @@ html, body { height: 100%; margin: 0; }
 body { background: var(--paper); color: var(--ink); font-family: var(--sans); overflow: hidden; }
 .progress { position: fixed; top: 0; left: 0; right: 0; height: 6px; background: #e7dccb; z-index: 30; }
 .progress > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--maroon), #e15a42); transition: width .35s ease; }
-.slide { display: none; height: 100vh; height: 100dvh; padding: 36px 120px 86px; }
+.slide { display: none; height: 100vh; height: 100dvh; padding: 36px 120px 98px; }
 .slide.active { display: flex; overflow: auto; }
 .wrap { width: min(1040px, 100%); margin: auto; display: flex; flex-direction: column; gap: 18px; }
 .mark { font-family: var(--serif); font-weight: 700; color: var(--teal); margin: 0; }
@@ -30,15 +30,17 @@ h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
 h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 .lead { margin: 0; color: var(--muted); font-size: 1.25rem; max-width: 40rem; }
 .problem { margin: 0; font-size: clamp(1.9rem, 4.4vw, 3.2rem); font-weight: 700; line-height: 1.25; }
+.problem.story { font-size: clamp(1.45rem, 2.8vw, 2.15rem); line-height: 1.35; }
+.problem sup { font-size: .55em; }
 .ask { margin: 0; font-size: clamp(1.3rem, 2.4vw, 1.8rem); font-weight: 700; }
 .btn { font-family: inherit; cursor: pointer; border: 0; background: var(--maroon); color: white; font-weight: 700; font-size: 1.05rem; padding: 12px 18px; border-radius: 999px; align-self: flex-start; }
 .answer { display: none; margin: 0; background: #e7f5f2; border-left: 6px solid var(--teal); border-radius: 14px; padding: 14px 18px; font-size: clamp(1.15rem, 2.1vw, 1.7rem); font-weight: 700; color: var(--teal); }
 .slide.revealed .answer { display: block; }
 .slide.revealed .btn { display: none; }
-.footer { position: fixed; left: 0; right: 0; bottom: 0; height: 58px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px 0 78px; background: rgba(246,241,231,.94); border-top: 1px solid var(--line); z-index: 25; color: var(--muted); }
+.footer { position: fixed; left: 0; right: 0; bottom: 0; min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 22px 8px 78px; background: rgba(246,241,231,.94); border-top: 1px solid var(--line); z-index: 25; color: var(--muted); }
 .footer b { color: var(--ink); }
-.dots { display: flex; gap: 5px; flex-wrap: wrap; max-width: 56vw; justify-content: center; }
-.dot { width: 8px; height: 8px; border-radius: 50%; border: 0; padding: 0; background: #d9cdb8; cursor: pointer; }
+.dots { display: flex; gap: 4px; flex-wrap: wrap; max-width: 62vw; justify-content: center; }
+.dot { width: 7px; height: 7px; border-radius: 50%; border: 0; padding: 0; background: #d9cdb8; cursor: pointer; }
 .dot.on { background: var(--maroon); transform: scale(1.25); }
 .edge { position: fixed; top: 50%; transform: translateY(-50%); z-index: 26; width: 52px; height: 84px; border: 0; border-radius: 16px; background: rgba(255,255,255,.75); font-size: 2.4rem; cursor: pointer; box-shadow: var(--shadow); }
 .edge.prev { left: 14px; } .edge.next { right: 14px; }
@@ -53,15 +55,15 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 
 <section class="slide active" data-name="სათაური">
   <div class="wrap">
-    <p class="mark">მათემატიკა · II წიგნი · შესავალი</p>
+    <p class="mark">მათემატიკა · V კლასი</p>
     <h1>დაფის<br>სავარჯიშოები</h1>
-    <p class="lead">30 სავარჯიშო. ჯერ დაფაზე ვხსნით, მერე ბავშვები ხსნიან. პასუხი ღილაკით ჩანს.</p>
+    <p class="lead">60 სავარჯიშო. ჯერ დაფაზე ვხსნით, მერე ბავშვები ხსნიან. პასუხი ღილაკით ჩანს.</p>
   </div>
 </section>
 
 <section class="slide" data-name="1">
   <div class="wrap">
-    <p class="eyebrow">1 / 30 · იპოვე x</p>
+    <p class="eyebrow">1 / 60 · იპოვე x</p>
     <p class="problem">5x + 2 = 17</p>
     <p class="ask">x რამდენია?</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
@@ -70,7 +72,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="2">
   <div class="wrap">
-    <p class="eyebrow">2 / 30 · იპოვე x</p>
+    <p class="eyebrow">2 / 60 · იპოვე x</p>
     <p class="problem">3x + 4 = 19</p>
     <p class="ask">x რამდენია?</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
@@ -79,7 +81,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="3">
   <div class="wrap">
-    <p class="eyebrow">3 / 30 · იპოვე x</p>
+    <p class="eyebrow">3 / 60 · იპოვე x</p>
     <p class="problem">2x + 7 = 21</p>
     <p class="ask">x რამდენია?</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
@@ -88,7 +90,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="4">
   <div class="wrap">
-    <p class="eyebrow">4 / 30 · იპოვე x</p>
+    <p class="eyebrow">4 / 60 · იპოვე x</p>
     <p class="problem">6x + 1 = 25</p>
     <p class="ask">x რამდენია?</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
@@ -97,7 +99,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="5">
   <div class="wrap">
-    <p class="eyebrow">5 / 30 · გამყოფი და ჯერადი</p>
+    <p class="eyebrow">5 / 60 · გამყოფი და ჯერადი</p>
     <p class="problem">36</p>
     <p class="ask">დაწერე ყველა გამყოფი და 6 ჯერადი.</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
@@ -106,7 +108,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="6">
   <div class="wrap">
-    <p class="eyebrow">6 / 30 · გამყოფი და ჯერადი</p>
+    <p class="eyebrow">6 / 60 · გამყოფი და ჯერადი</p>
     <p class="problem">28</p>
     <p class="ask">დაწერე ყველა გამყოფი და 6 ჯერადი.</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
@@ -115,7 +117,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="7">
   <div class="wrap">
-    <p class="eyebrow">7 / 30 · გამყოფი და ჯერადი</p>
+    <p class="eyebrow">7 / 60 · გამყოფი და ჯერადი</p>
     <p class="problem">45</p>
     <p class="ask">დაწერე ყველა გამყოფი და 6 ჯერადი.</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
@@ -124,7 +126,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="8">
   <div class="wrap">
-    <p class="eyebrow">8 / 30 · გამყოფი და ჯერადი</p>
+    <p class="eyebrow">8 / 60 · გამყოფი და ჯერადი</p>
     <p class="problem">54</p>
     <p class="ask">დაწერე ყველა გამყოფი და 6 ჯერადი.</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
@@ -133,7 +135,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="9">
   <div class="wrap">
-    <p class="eyebrow">9 / 30 · გაამარტივე</p>
+    <p class="eyebrow">9 / 60 · გაამარტივე</p>
     <p class="problem">5a + 3b + 7a + 2b</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
     <p class="answer">12a + 5b</p>
@@ -141,7 +143,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="10">
   <div class="wrap">
-    <p class="eyebrow">10 / 30 · გაამარტივე</p>
+    <p class="eyebrow">10 / 60 · გაამარტივე</p>
     <p class="problem">6k + 4 + 3k + 9</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
     <p class="answer">9k + 13</p>
@@ -149,7 +151,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="11">
   <div class="wrap">
-    <p class="eyebrow">11 / 30 · გაამარტივე</p>
+    <p class="eyebrow">11 / 60 · გაამარტივე</p>
     <p class="problem">4m + 2 + 5m + 8</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
     <p class="answer">9m + 10</p>
@@ -157,7 +159,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="12">
   <div class="wrap">
-    <p class="eyebrow">12 / 30 · გაამარტივე</p>
+    <p class="eyebrow">12 / 60 · გაამარტივე</p>
     <p class="problem">2a + 5b + 6a + b</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
     <p class="answer">8a + 6b</p>
@@ -165,7 +167,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="13">
   <div class="wrap">
-    <p class="eyebrow">13 / 30 · იპოვე x</p>
+    <p class="eyebrow">13 / 60 · იპოვე x</p>
     <p class="problem">4x + 3x − 5 = 30</p>
     <p class="ask">x რამდენია?</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
@@ -174,7 +176,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="14">
   <div class="wrap">
-    <p class="eyebrow">14 / 30 · იპოვე x</p>
+    <p class="eyebrow">14 / 60 · იპოვე x</p>
     <p class="problem">2 × (x + 6) − 4 = 20</p>
     <p class="ask">x რამდენია?</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
@@ -183,7 +185,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="15">
   <div class="wrap">
-    <p class="eyebrow">15 / 30 · იპოვე x</p>
+    <p class="eyebrow">15 / 60 · იპოვე x</p>
     <p class="problem">3 × (x − 2) + 5 = 20</p>
     <p class="ask">x რამდენია?</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
@@ -192,7 +194,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="16">
   <div class="wrap">
-    <p class="eyebrow">16 / 30 · იპოვე x</p>
+    <p class="eyebrow">16 / 60 · იპოვე x</p>
     <p class="problem">(x + 8) : 2 − 3 = 6</p>
     <p class="ask">x რამდენია?</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
@@ -201,7 +203,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="17">
   <div class="wrap">
-    <p class="eyebrow">17 / 30 · იპოვე x</p>
+    <p class="eyebrow">17 / 60 · იპოვე x</p>
     <p class="problem">5 × (x + 1) − 2 × x = 17</p>
     <p class="ask">x რამდენია?</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
@@ -210,7 +212,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="18">
   <div class="wrap">
-    <p class="eyebrow">18 / 30 · იპოვე x</p>
+    <p class="eyebrow">18 / 60 · იპოვე x</p>
     <p class="problem">2 × (3 × x − 4) = 22</p>
     <p class="ask">x რამდენია?</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
@@ -219,7 +221,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="19">
   <div class="wrap">
-    <p class="eyebrow">19 / 30 · გამყოფი და ჯერადი</p>
+    <p class="eyebrow">19 / 60 · გამყოფი და ჯერადი</p>
     <p class="problem">48</p>
     <p class="ask">დაწერე ყველა გამყოფი და 6 ჯერადი.</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
@@ -228,7 +230,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="20">
   <div class="wrap">
-    <p class="eyebrow">20 / 30 · გამყოფი და ჯერადი</p>
+    <p class="eyebrow">20 / 60 · გამყოფი და ჯერადი</p>
     <p class="problem">60</p>
     <p class="ask">დაწერე ყველა გამყოფი და 6 ჯერადი.</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
@@ -237,7 +239,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="21">
   <div class="wrap">
-    <p class="eyebrow">21 / 30 · გამყოფი და ჯერადი</p>
+    <p class="eyebrow">21 / 60 · გამყოფი და ჯერადი</p>
     <p class="problem">72</p>
     <p class="ask">დაწერე ყველა გამყოფი და 6 ჯერადი.</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
@@ -246,7 +248,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="22">
   <div class="wrap">
-    <p class="eyebrow">22 / 30 · გამყოფი და ჯერადი</p>
+    <p class="eyebrow">22 / 60 · გამყოფი და ჯერადი</p>
     <p class="problem">84</p>
     <p class="ask">დაწერე ყველა გამყოფი და 6 ჯერადი.</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
@@ -255,7 +257,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="23">
   <div class="wrap">
-    <p class="eyebrow">23 / 30 · გამყოფი და ჯერადი</p>
+    <p class="eyebrow">23 / 60 · გამყოფი და ჯერადი</p>
     <p class="problem">96</p>
     <p class="ask">დაწერე ყველა გამყოფი და 6 ჯერადი.</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
@@ -264,7 +266,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="24">
   <div class="wrap">
-    <p class="eyebrow">24 / 30 · გამყოფი და ჯერადი</p>
+    <p class="eyebrow">24 / 60 · გამყოფი და ჯერადი</p>
     <p class="problem">90</p>
     <p class="ask">დაწერე ყველა გამყოფი და 6 ჯერადი.</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
@@ -273,7 +275,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="25">
   <div class="wrap">
-    <p class="eyebrow">25 / 30 · გაამარტივე</p>
+    <p class="eyebrow">25 / 60 · გაამარტივე</p>
     <p class="problem">7a + 4b + 3a + 8b + 2a</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
     <p class="answer">12a + 12b</p>
@@ -281,7 +283,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="26">
   <div class="wrap">
-    <p class="eyebrow">26 / 30 · გაამარტივე</p>
+    <p class="eyebrow">26 / 60 · გაამარტივე</p>
     <p class="problem">9k + 5 + 4k + 11 + 2k</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
     <p class="answer">15k + 16</p>
@@ -289,7 +291,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="27">
   <div class="wrap">
-    <p class="eyebrow">27 / 30 · გაამარტივე</p>
+    <p class="eyebrow">27 / 60 · გაამარტივე</p>
     <p class="problem">6m + 3n + 4m + 7 + 5n + 8</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
     <p class="answer">10m + 8n + 15</p>
@@ -297,7 +299,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="28">
   <div class="wrap">
-    <p class="eyebrow">28 / 30 · გაამარტივე</p>
+    <p class="eyebrow">28 / 60 · გაამარტივე</p>
     <p class="problem">8a + 2b + 3c + 5a + 7b + 4c</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
     <p class="answer">13a + 9b + 7c</p>
@@ -305,7 +307,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="29">
   <div class="wrap">
-    <p class="eyebrow">29 / 30 · გაამარტივე</p>
+    <p class="eyebrow">29 / 60 · გაამარტივე</p>
     <p class="problem">12x + 9 − 4x + 6</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
     <p class="answer">8x + 15</p>
@@ -313,10 +315,277 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 </section>
 <section class="slide" data-name="30">
   <div class="wrap">
-    <p class="eyebrow">30 / 30 · გაამარტივე</p>
+    <p class="eyebrow">30 / 60 · გაამარტივე</p>
     <p class="problem">5a + 8b + 3a + 2 + 4b + 9</p>
     <button class="btn" type="button">პასუხის ჩვენება</button>
     <p class="answer">8a + 12b + 11</p>
+  </div>
+</section>
+<section class="slide" data-name="31">
+  <div class="wrap">
+    <p class="eyebrow">31 / 60 · შეკრების თვისებები</p>
+    <p class="problem">27 + 48 + 73 + 52</p>
+    <p class="ask">დაჯგუფე და გამოთვალე.</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">200</p>
+  </div>
+</section>
+<section class="slide" data-name="32">
+  <div class="wrap">
+    <p class="eyebrow">32 / 60 · შეკრება</p>
+    <p class="problem story">პირველ მატჩზე 64 280 მაყურებელი იყო. მეორეზე 3 150-ით მეტი. ორივე მატჩზე რამდენი მაყურებელია?</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">131 710</p>
+  </div>
+</section>
+<section class="slide" data-name="33">
+  <div class="wrap">
+    <p class="eyebrow">33 / 60 · რიცხვითი სხივი</p>
+    <p class="problem story">A რიცხვ 4-ზეა. B საწყისიდან ორჯერ შორსაა, ვიდრე A.</p>
+    <p class="ask">B რომელ რიცხვზეა?</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">8</p>
+  </div>
+</section>
+<section class="slide" data-name="34">
+  <div class="wrap">
+    <p class="eyebrow">34 / 60 · რიცხვითი სხივი</p>
+    <p class="problem story">M(6). C საწყისიდან ოთხჯერ შორსაა, ვიდრე M.</p>
+    <p class="ask">C რომელ რიცხვზეა?</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">24</p>
+  </div>
+</section>
+<section class="slide" data-name="35">
+  <div class="wrap">
+    <p class="eyebrow">35 / 60 · გამრავლების თვისებები</p>
+    <p class="problem">4 · (3a + 2b − 5)</p>
+    <p class="ask">გახსენი ფრჩხილები.</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">12a + 8b − 20</p>
+  </div>
+</section>
+<section class="slide" data-name="36">
+  <div class="wrap">
+    <p class="eyebrow">36 / 60 · გამრავლების თვისებები</p>
+    <p class="problem">25 · 17 · 4</p>
+    <p class="ask">გამოთვალე მოხერხებულად.</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">1 700</p>
+  </div>
+</section>
+<section class="slide" data-name="37">
+  <div class="wrap">
+    <p class="eyebrow">37 / 60 · გამრავლება</p>
+    <p class="problem story">5 ბავშვს თითოს 12 ლარი ჰქონდა და თითომ 7 ლარი დახარჯა. სულ რამდენი ლარი დარჩათ?</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">25</p>
+  </div>
+</section>
+<section class="slide" data-name="38">
+  <div class="wrap">
+    <p class="eyebrow">38 / 60 · ქვეშმიწერით გამრავლება</p>
+    <p class="problem">478 × 36</p>
+    <p class="ask">გამოთვალე.</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">17 208</p>
+  </div>
+</section>
+<section class="slide" data-name="39">
+  <div class="wrap">
+    <p class="eyebrow">39 / 60 · ქვეშმიწერით გამრავლება</p>
+    <p class="problem">476 × 308</p>
+    <p class="ask">გამოთვალე.</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">146 608</p>
+  </div>
+</section>
+<section class="slide" data-name="40">
+  <div class="wrap">
+    <p class="eyebrow">40 / 60 · გამოსახულება</p>
+    <p class="problem">12x + 5y − 7x + 9y − 3x + y</p>
+    <p class="ask">გაამარტივე.</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">2x + 15y</p>
+  </div>
+</section>
+<section class="slide" data-name="41">
+  <div class="wrap">
+    <p class="eyebrow">41 / 60 · გამოსახულება</p>
+    <p class="problem">8 · (3x − 2) − 5 · (2x + 4)</p>
+    <p class="ask">გახსენი ფრჩხილები და გაამარტივე.</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">14x − 36</p>
+  </div>
+</section>
+<section class="slide" data-name="42">
+  <div class="wrap">
+    <p class="eyebrow">42 / 60 · გამოსახულება</p>
+    <p class="problem">125 · 48 + 125 · 52</p>
+    <p class="ask">იპოვე მნიშვნელობა.</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">12 500</p>
+  </div>
+</section>
+<section class="slide" data-name="43">
+  <div class="wrap">
+    <p class="eyebrow">43 / 60 · გამოსახულება</p>
+    <p class="problem">4 · (3x + 7) + 2 · (5x − 3)</p>
+    <p class="ask">ჯერ გაამარტივე, მერე იპოვე მნიშვნელობა, როცა x = 6.</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">22x + 22. მნიშვნელობა 154.</p>
+  </div>
+</section>
+<section class="slide" data-name="44">
+  <div class="wrap">
+    <p class="eyebrow">44 / 60 · დამოკიდებულება</p>
+    <p class="problem story">რიცხვს დაემატა 8, შემდეგ გაამრავლეს 3-ზე და მიიღეს 42.</p>
+    <p class="ask">საწყისი რიცხვი რამდენია?</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">6</p>
+  </div>
+</section>
+<section class="slide" data-name="45">
+  <div class="wrap">
+    <p class="eyebrow">45 / 60 · დამოკიდებულება</p>
+    <p class="problem story">წესი არ იცვლება. 1 → 5, 2 → 8, 3 → 11.</p>
+    <p class="ask">როცა რიცხვი 6-ია, შედეგი რამდენია?</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">20</p>
+  </div>
+</section>
+<section class="slide" data-name="46">
+  <div class="wrap">
+    <p class="eyebrow">46 / 60 · დამოკიდებულება</p>
+    <p class="problem story">ანა დედაზე 28 წლით უმცროსია. მათი ასაკების ჯამი 64-ია.</p>
+    <p class="ask">ანა რამდენი წლისაა?</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">18</p>
+  </div>
+</section>
+<section class="slide" data-name="47">
+  <div class="wrap">
+    <p class="eyebrow">47 / 60 · განტოლება</p>
+    <p class="problem">3 · (2x + 1) − 4 = 17</p>
+    <p class="ask">x რამდენია?</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">x = 3</p>
+  </div>
+</section>
+<section class="slide" data-name="48">
+  <div class="wrap">
+    <p class="eyebrow">48 / 60 · განტოლება</p>
+    <p class="problem story">ორი რიცხვის ჯამია 48. მეორე პირველზე 8-ით მეტია.</p>
+    <p class="ask">პატარა რიცხვი რამდენია?</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">20</p>
+  </div>
+</section>
+<section class="slide" data-name="49">
+  <div class="wrap">
+    <p class="eyebrow">49 / 60 · განტოლება</p>
+    <p class="problem">6 · (n + 4) − 2 · (n + 1) = 8n + 6</p>
+    <p class="ask">n რამდენია?</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">n = 4</p>
+  </div>
+</section>
+<section class="slide" data-name="50">
+  <div class="wrap">
+    <p class="eyebrow">50 / 60 · ხარისხი</p>
+    <p class="problem">2<sup>3</sup> × 5<sup>2</sup></p>
+    <p class="ask">გამოთვალე.</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">200</p>
+  </div>
+</section>
+<section class="slide" data-name="51">
+  <div class="wrap">
+    <p class="eyebrow">51 / 60 · ხარისხი</p>
+    <p class="problem">□<sup>3</sup> = 125</p>
+    <p class="ask">□ რამდენია?</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">5</p>
+  </div>
+</section>
+<section class="slide" data-name="52">
+  <div class="wrap">
+    <p class="eyebrow">52 / 60 · რომაული ციფრი</p>
+    <p class="problem">XLIV</p>
+    <p class="ask">ჩაწერე ათობითი რიცხვით.</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">44</p>
+  </div>
+</section>
+<section class="slide" data-name="53">
+  <div class="wrap">
+    <p class="eyebrow">53 / 60 · ჯერადი და გამყოფი</p>
+    <p class="problem">2 346</p>
+    <p class="ask">იყოფა თუ არა 9-ზე?</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">არა. ციფრთა ჯამი 15-ია და 9-ზე არ იყოფა.</p>
+  </div>
+</section>
+<section class="slide" data-name="54">
+  <div class="wrap">
+    <p class="eyebrow">54 / 60 · ჯერადი და გამყოფი</p>
+    <p class="problem story">იპოვე უმცირესი ორნიშნა რიცხვი, რომელიც იყოფა 2-ზეც და 5-ზეც.</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">10</p>
+  </div>
+</section>
+<section class="slide" data-name="55">
+  <div class="wrap">
+    <p class="eyebrow">55 / 60 · საიდუმლო რიცხვი</p>
+    <p class="problem story">რიცხვი 3-ზეც იყოფა და 8-ზეც. ის 20-ზე დიდია და 30-ზე პატარაა.</p>
+    <p class="ask">რომელი რიცხვია?</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">24</p>
+  </div>
+</section>
+<section class="slide" data-name="56">
+  <div class="wrap">
+    <p class="eyebrow">56 / 60 · ქვეშმიწერით გამრავლება</p>
+    <p class="problem">605 × 48</p>
+    <p class="ask">გამოთვალე.</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">29 040</p>
+  </div>
+</section>
+<section class="slide" data-name="57">
+  <div class="wrap">
+    <p class="eyebrow">57 / 60 · გამოსახულება</p>
+    <p class="problem">6 · (2x − 1) − 2 · (3x + 4)</p>
+    <p class="ask">გახსენი ფრჩხილები და გაამარტივე.</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">6x − 14</p>
+  </div>
+</section>
+<section class="slide" data-name="58">
+  <div class="wrap">
+    <p class="eyebrow">58 / 60 · რიცხვითი სხივი</p>
+    <p class="problem story">A(3) და B(15).</p>
+    <p class="ask">AB-ს შუა წერტილი რომელ რიცხვზეა?</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">9</p>
+  </div>
+</section>
+<section class="slide" data-name="59">
+  <div class="wrap">
+    <p class="eyebrow">59 / 60 · ჯერადი და გამყოფი</p>
+    <p class="problem">4□0 იყოფა 9-ზე.</p>
+    <p class="ask">□ რამდენია?</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">5</p>
+  </div>
+</section>
+<section class="slide" data-name="60">
+  <div class="wrap">
+    <p class="eyebrow">60 / 60 · ჯერადი და გამყოფი</p>
+    <p class="problem story">2□5 იყოფა 3-ზეც და 5-ზეც.</p>
+    <p class="ask">ჩაწერე უმცირესი ასეთი ციფრი □.</p>
+    <button class="btn" type="button">პასუხის ჩვენება</button>
+    <p class="answer">2</p>
   </div>
 </section>
 
