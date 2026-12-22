@@ -341,7 +341,7 @@
       el("div", { class: "cards" }, [introCard()]),
       el("p", { class: "hint" }, [
         "დაფის სავარჯიშოები: ",
-        el("a", { href: "prezentacia-intro.html" }, ["12 სავარჯიშო შესავლის თემაზე"]),
+        el("a", { href: "prezentacia-intro.html" }, ["30 სავარჯიშო შესავლის თემაზე"]),
       ]),
       el("div", { class: "cards" }, cardsFor(book2)),
     ]));
