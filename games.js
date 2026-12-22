@@ -37,6 +37,21 @@
     ],
   };
 
+  const rulePairs = {
+    id: "rulepairs",
+    para: "11",
+    title: "წესის წყვილი",
+    say: "შეაბრუნე ორი ბარათი. იპოვე წყვილები და მათი წესი.",
+    cards: [
+      ["1 → 4 · 2 → 8 · 3 → 12", "× 4"],
+      ["5 → 9 · 8 → 12 · 11 → 15", "+ 4"],
+      ["10 → 6 · 14 → 10 · 18 → 14", "− 4"],
+      ["2 → 7 · 3 → 10 · 4 → 13", "× 3 + 1"],
+      ["6 → 3 · 10 → 5 · 16 → 8", ": 2"],
+      ["1 → 6 · 2 → 11 · 3 → 16", "× 5 + 1"],
+    ],
+  };
+
   const change = {
     id: "change",
     para: "11",
@@ -235,6 +250,23 @@
       ["m + m + m", "3m"],
       ["2 × (a + 3)", "2a + 6"],
       ["100 : 4 − 7", "18"],
+    ],
+  };
+
+  const pairsHard = {
+    id: "pairs2",
+    para: "10",
+    title: "რთული წყვილები",
+    say: "შეაბრუნე ორი ბარათი. იპოვე გამოსახულება და მისი მნიშვნელობა.",
+    cards: [
+      ["5 × 8 − 6", "34"],
+      ["(20 − 8) : 3", "4"],
+      ["8a − 3a", "5a"],
+      ["n + n + n + n", "4n"],
+      ["4 × (c + 2)", "4c + 8"],
+      ["90 : 6 + 8", "23"],
+      ["7 × 6 + 5", "47"],
+      ["(18 + 6) : 8", "3"],
     ],
   };
 
@@ -556,6 +588,23 @@
     ],
   };
 
+  const eqPairsHard = {
+    id: "eqpairs2",
+    para: "12",
+    title: "რთული განტოლების წყვილი",
+    say: "შეაბრუნე ორი ბარათი. იპოვე განტოლება და მისი ფესვი.",
+    cards: [
+      ["4 × x − 3 = 17", "5"],
+      ["(x + 8) : 2 = 9", "10"],
+      ["x : 3 + 4 = 9", "15"],
+      ["3 × (x − 1) = 18", "7"],
+      ["2 × x + 5 = 21", "8"],
+      ["(x − 4) × 2 = 14", "11"],
+      ["5 × x + 1 = 31", "6"],
+      ["x : 5 − 1 = 3", "20"],
+    ],
+  };
+
   const sprintEq = {
     id: "sprinteq",
     para: "12",
@@ -642,6 +691,23 @@
     ],
   };
 
+  const powerPairsHard = {
+    id: "powerpairs2",
+    para: "13",
+    title: "რთული ხარისხის წყვილი",
+    say: "შეაბრუნე ორი ბარათი. იპოვე ხარისხი და მისი მნიშვნელობა.",
+    cards: [
+      ["2⁴", "16"],
+      ["5³", "125"],
+      ["6²", "36"],
+      ["3³", "27"],
+      ["10⁴", "10 000"],
+      ["7²", "49"],
+      ["2⁵", "32"],
+      ["9²", "81"],
+    ],
+  };
+
   const romanGate = {
     id: "roman13",
     para: "13",
@@ -660,6 +726,23 @@
       ["15 რომაულად", "XV", ["XIV", "XX"]],
       ["24 რომაულად", "XXIV", ["XXVI", "XIV"]],
     ].map((item) => quizItem(item[0], item[1], item[2])),
+  };
+
+  const romanPairs = {
+    id: "romanpairs",
+    para: "13",
+    title: "რომაული წყვილი",
+    say: "შეაბრუნე ორი ბარათი. იპოვე რომაული რიცხვი და მისი მნიშვნელობა.",
+    cards: [
+      ["XII", "12"],
+      ["IV", "4"],
+      ["IX", "9"],
+      ["XL", "40"],
+      ["XIX", "19"],
+      ["XXIV", "24"],
+      ["XIV", "14"],
+      ["XXVI", "26"],
+    ],
   };
 
   const sprintPower = {
@@ -916,14 +999,32 @@
     say: "შეაბრუნე ორი ბარათი. იპოვე რიცხვი და მისი თვისება.",
     questionSeconds: 10,
     cards: [
-      ["24", "იყოფა 6-ზე"],
-      ["15", "იყოფა 5-ზე"],
-      ["18", "ლუწია"],
-      ["21", "კენტია"],
-      ["40", "იყოფა 10-ზე"],
+      ["32", "იყოფა 8-ზე"],
       ["27", "იყოფა 9-ზე"],
-      ["14", "ბოლო ციფრი ლუწია"],
-      ["35", "ბოლო ციფრი 5-ია"],
+      ["35", "იყოფა 7-ზე"],
+      ["44", "იყოფა 11-ზე"],
+      ["60", "იყოფა 10-ზე"],
+      ["39", "იყოფა 13-ზე"],
+      ["34", "იყოფა 17-ზე"],
+      ["38", "იყოფა 19-ზე"],
+    ],
+  };
+
+  const divPairsList = {
+    id: "divpairs2",
+    para: "1",
+    title: "გამყოფების სია",
+    say: "შეაბრუნე ორი ბარათი. იპოვე რიცხვი და მისი ყველა გამყოფი.",
+    questionSeconds: 10,
+    cards: [
+      ["12", "1, 2, 3, 4, 6, 12"],
+      ["18", "1, 2, 3, 6, 9, 18"],
+      ["20", "1, 2, 4, 5, 10, 20"],
+      ["15", "1, 3, 5, 15"],
+      ["16", "1, 2, 4, 8, 16"],
+      ["21", "1, 3, 7, 21"],
+      ["14", "1, 2, 7, 14"],
+      ["25", "1, 5, 25"],
     ],
   };
 
@@ -1044,6 +1145,23 @@
     ],
   };
 
+  const factorPairsHard = {
+    id: "factorpairs2",
+    para: "2",
+    title: "რთული დაშლის წყვილი",
+    say: "შეაბრუნე ორი ბარათი. იპოვე რიცხვი და მისი მარტივი დაშლა.",
+    cards: [
+      ["16", "2×2×2×2"],
+      ["27", "3×3×3"],
+      ["36", "2×2×3×3"],
+      ["45", "3×3×5"],
+      ["28", "2×2×7"],
+      ["32", "2×2×2×2×2"],
+      ["50", "2×5×5"],
+      ["63", "3×3×7"],
+    ],
+  };
+
   const primeLadder = {
     id: "primeladder",
     para: "2",
@@ -1128,13 +1246,30 @@
     say: "შეაბრუნე ორი ბარათი. იპოვე სახელი და მისი ახსნა.",
     cards: [
       ["რადიუსი", "ცენტრიდან წრეწირამდე"],
-      ["დიამეტრი", "ყველაზე გრძელი ქორდა"],
+      ["დიამეტრი", "ორი რადიუსი ერთ ხაზზე"],
       ["ქორდა", "წრეწირის ორ წერტილს აერთებს"],
       ["ცენტრი", "ყველა რადიუსის საერთო ბოლო"],
       ["წრე", "წრეწირი და მისი შიგნით"],
       ["სექტორი", "ორი რადიუსი და რკალი"],
       ["რკალი", "წრეწირის ნაწილი"],
       ["დიამეტრი 10", "რადიუსი 5"],
+    ],
+  };
+
+  const circlePairsHard = {
+    id: "circlepairs2",
+    para: "3",
+    title: "რადიუსი და დიამეტრი",
+    say: "შეაბრუნე ორი ბარათი. იპოვე რადიუსი და მისი დიამეტრი.",
+    cards: [
+      ["რადიუსი 6", "დიამეტრი 12"],
+      ["რადიუსი 8", "დიამეტრი 16"],
+      ["დიამეტრი 18", "რადიუსი 9"],
+      ["დიამეტრი 14", "რადიუსი 7"],
+      ["რადიუსი 5", "დიამეტრი 10"],
+      ["რადიუსი 11", "დიამეტრი 22"],
+      ["დიამეტრი 20", "რადიუსი 10"],
+      ["რადიუსი 4", "დიამეტრი 8"],
     ],
   };
 
@@ -1213,7 +1348,17 @@
     ].map((item) => quizItem(item[0], item[1], item[2])),
   };
 
-  const catalog = [race, pairs, change, rule, cell, train, sprintCompute, sprintSimple, sprintMissing, sprintChange, sprintRule, sprintCell, sprintNext, rootGame, eqPairs, sprintEq, sprintStory, tower, powerPairs, romanGate, sprintPower, sprintWrite, cubeRoom, romanMarket, bigger, ladder, whichNumber, divPairs, divLadder, lastDigit, digitSum, primeGate, factorPairs, primeLadder, primeKind, factorRoom, longChord, circlePairs, lengthLadder, pointPlace, circleName];
+  const catalog = [race, pairs, pairsHard, change, rule, rulePairs, cell, train, sprintCompute, sprintSimple, sprintMissing, sprintChange, sprintRule, sprintCell, sprintNext, rootGame, eqPairs, eqPairsHard, sprintEq, sprintStory, tower, powerPairs, powerPairsHard, romanGate, romanPairs, sprintPower, sprintWrite, cubeRoom, romanMarket, bigger, ladder, whichNumber, divPairs, divPairsList, divLadder, lastDigit, digitSum, primeGate, factorPairs, factorPairsHard, primeLadder, primeKind, factorRoom, longChord, circlePairs, circlePairsHard, lengthLadder, pointPlace, circleName];
+  catalog.forEach((game) => {
+    if (!game.cards) return;
+    const seen = new Set();
+    game.cards.forEach((pair) => {
+      pair.forEach((text) => {
+        if (seen.has(text)) throw new Error(game.id + " წყვილი ემთხვევა: " + text);
+        seen.add(text);
+      });
+    });
+  });
   window.GAME_LIST = catalog.map((game) => ({
     id: game.id,
     para: game.para,
