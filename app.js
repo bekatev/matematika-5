@@ -339,7 +339,7 @@
           el("a", { href: "prezentacia-13.html" }, [el("b", { text: "§13 პრეზენტაცია" }), el("span", { text: "ხარისხი და ჩაწერა" })]),
           el("a", { href: "damoukidebeli-2.html" }, [el("b", { text: "დამოუკიდებელი" }), el("span", { text: "ოთხი თემა ერთად" })]),
           el("a", { href: "prezentacia-II-1.html" }, [el("b", { text: "II წიგნი · §1" }), el("span", { text: "ჯერადი და გამყოფი" })]),
-          el("a", { href: "shedegebi.html" }, [el("b", { text: "შედეგები" }), el("span", { text: "ვინ რამდენი აიღო" })]),
+          el("a", { href: "#/0/homework" }, [el("b", { text: "დავალება" }), el("span", { text: "ერთი ფურცელი, 10 სავარჯიშო" })]),
         ]),
         el("h2", { class: "book-title", text: "I წიგნი" }),
         el("div", { class: "cards two-col" }, cardsFor(book1)),

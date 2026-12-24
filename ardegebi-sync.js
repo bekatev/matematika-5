@@ -100,18 +100,6 @@
     return response.ok;
   }
 
-  async function loadRemote() {
-    const url = sheetUrl();
-    if (!url) return null;
-    const response = await fetch(url + (url.indexOf("?") >= 0 ? "&" : "?") + "list=1", {
-      method: "GET",
-      redirect: "follow",
-    });
-    if (!response.ok) throw new Error("remote");
-    const data = await response.json();
-    return Array.isArray(data.students) ? data.students : [];
-  }
-
   async function record(who, state, stations) {
     const row = remember(who, state, stations);
     try { await sendRemote(row); }
@@ -127,8 +115,6 @@
     saveProgress: saveProgress,
     classList: classList,
     record: record,
-    loadRemote: loadRemote,
     sheetUrl: sheetUrl,
-    teacherCode: function () { return clean(config.teacherCode) || "5კლასი"; },
   };
 })();
