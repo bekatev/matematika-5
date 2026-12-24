@@ -1,14 +1,15 @@
 :root {
-  --ink: #10233d;
-  --muted: #4d627a;
-  --paper: #ffffff;
-  --ice: #e8f4ff;
-  --navy: #123056;
-  --teal: #0f766e;
-  --gold: #d97706;
-  --good: #0f7a4a;
-  --bad: #b42318;
-  --line: #c9dced;
+  --ink: #f6f3ee;
+  --muted: #b7b1c4;
+  --paper: #12101a;
+  --ice: rgba(255, 255, 255, 0.08);
+  --navy: #12101a;
+  --teal: #7cf0c8;
+  --gold: #ffd36a;
+  --good: #7cf0c8;
+  --bad: #ff8b7a;
+  --line: rgba(255, 255, 255, 0.12);
+  --accent: #ff5a36;
 }
 
 * { box-sizing: border-box; }
@@ -17,10 +18,10 @@ html, body {
   margin: 0;
   min-height: 100%;
   background:
-    radial-gradient(circle at 12% 8%, #ffffff 0 8px, transparent 9px),
-    radial-gradient(circle at 78% 18%, #ffffff 0 6px, transparent 7px),
-    radial-gradient(circle at 42% 72%, #ffffff 0 7px, transparent 8px),
-    linear-gradient(180deg, #9fd0f5 0%, #d7ecfb 38%, #f4fbff 100%);
+    radial-gradient(700px 420px at 8% -8%, rgba(255, 90, 54, 0.28), transparent 52%),
+    radial-gradient(640px 380px at 100% 0%, rgba(124, 240, 200, 0.18), transparent 48%),
+    radial-gradient(520px 360px at 50% 110%, rgba(90, 70, 180, 0.28), transparent 55%),
+    #0b0912;
   color: var(--ink);
   font-family: "Noto Sans Georgian", "Sylfaen", sans-serif;
   font-size: 17px;
@@ -33,23 +34,23 @@ button {
   font-size: 1rem;
   font-weight: 700;
   color: var(--ink);
-  background: white;
+  background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 18px;
   min-height: 52px;
   padding: 10px 14px;
   cursor: pointer;
 }
 
-button:focus-visible, a:focus-visible {
-  outline: 3px solid #93c5fd;
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 3px solid #ffb199;
   outline-offset: 2px;
 }
 
 .shell {
   width: min(720px, calc(100% - 24px));
   margin: 0 auto;
-  padding: 16px 0 36px;
+  padding: 18px 0 40px;
 }
 
 .top {
@@ -57,40 +58,46 @@ button:focus-visible, a:focus-visible {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .top a {
-  color: var(--navy);
+  color: var(--ink);
   font-weight: 700;
   text-decoration: none;
 }
 
 .stars-pill {
-  background: white;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 8px 12px;
+  padding: 8px 14px;
   font-weight: 700;
-  box-shadow: 0 8px 20px rgba(18, 48, 86, 0.08);
 }
 
 .card {
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(255,255,255,0.8);
-  border-radius: 24px;
-  padding: 22px 18px 20px;
-  box-shadow: 0 16px 36px rgba(18, 48, 86, 0.12);
+  background: rgba(18, 16, 26, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 24px 18px 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(18px);
 }
 
 .kicker {
   margin: 0 0 6px;
   color: var(--teal);
   font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
-h1, h2 { margin: 0 0 10px; line-height: 1.15; }
-h1 { font-size: clamp(1.8rem, 7vw, 2.5rem); }
-h2 { font-size: 1.35rem; }
+h1, h2 {
+  margin: 0 0 10px;
+  line-height: 1.12;
+  font-family: "Noto Serif Georgian", "Noto Sans Georgian", serif;
+}
+h1 { font-size: clamp(2rem, 7vw, 2.8rem); }
+h2 { font-size: 1.5rem; }
 
 .lead { margin: 0 0 16px; color: var(--muted); }
 
@@ -107,6 +114,8 @@ h2 { font-size: 1.35rem; }
   padding: 0 14px;
   border: 1px solid var(--line);
   border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
   font: inherit;
   font-weight: 600;
 }
@@ -158,16 +167,18 @@ h2 { font-size: 1.35rem; }
 
 .big {
   width: 100%;
-  background: var(--navy);
+  background: var(--accent);
   color: white;
-  border-color: var(--navy);
+  border-color: var(--accent);
   min-height: 56px;
   font-size: 1.1rem;
+  border-radius: 999px;
 }
 
 .ghost {
   width: 100%;
   margin-top: 8px;
+  border-radius: 999px;
 }
 
 .map {
@@ -182,21 +193,22 @@ h2 { font-size: 1.35rem; }
   align-items: center;
   width: 100%;
   text-align: left;
-  background: white;
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .stop .num {
   width: 52px;
   height: 52px;
-  border-radius: 16px;
+  border-radius: 18px;
   display: grid;
   place-items: center;
-  background: var(--ice);
+  background: rgba(124, 240, 200, 0.12);
+  color: var(--teal);
   font-weight: 700;
   font-size: 1.2rem;
 }
 
-.stop.done .num { background: #d9f3e4; color: var(--good); }
+.stop.done .num { background: rgba(255, 211, 106, 0.16); color: var(--gold); }
 .stop small { display: block; color: var(--muted); font-weight: 600; }
 
 .hud {
@@ -221,8 +233,8 @@ h2 { font-size: 1.35rem; }
 }
 
 .choice { min-height: 58px; font-size: 1.15rem; }
-.choice.good { background: #d9f3e4; border-color: var(--good); }
-.choice.bad { background: #fde4d8; border-color: var(--bad); }
+.choice.good { background: rgba(124, 240, 200, 0.16); border-color: var(--good); }
+.choice.bad { background: rgba(255, 139, 122, 0.16); border-color: var(--bad); }
 
 .feedback {
   min-height: 1.5em;
@@ -241,9 +253,9 @@ h2 { font-size: 1.35rem; }
   width: 100%;
   max-width: 340px;
   height: auto;
-  background: #f8fbff;
-  border: 1px solid var(--line);
-  border-radius: 16px;
+  background: #f7f3ee;
+  border: 1px solid #e4ddd2;
+  border-radius: 18px;
   touch-action: manipulation;
 }
 
@@ -257,7 +269,7 @@ h2 { font-size: 1.35rem; }
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #1d4ed8;
+  background: #ff5a36;
   display: block;
 }
 
@@ -269,7 +281,7 @@ h2 { font-size: 1.35rem; }
 
 @media (max-width: 520px) {
   .shell { width: min(720px, calc(100% - 16px)); }
-  .card { padding: 18px 14px 16px; border-radius: 20px; }
+  .card { padding: 18px 14px 16px; border-radius: 24px; }
   .stop { grid-template-columns: 46px 1fr; }
   .stop .mark { grid-column: 2; }
 }

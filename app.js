@@ -285,8 +285,11 @@
   function siteHead() {
     return el("header", { class: "site-head noprint" }, [
       el("div", { class: "site-head-inner" }, [
-        el("a", { class: "brand-link", href: "#/" }, ["მათემატიკა · V კლასი"]),
-        el("a", { class: "holiday-link", href: "ardegebi.html" }, ["არდადეგების თამაში"]),
+        el("a", { class: "brand-link", href: "#/" }, [
+          el("span", { class: "brand-mark", text: "V" }),
+          "მათემატიკა · V კლასი",
+        ]),
+        el("a", { class: "holiday-link", href: "ardegebi.html" }, ["თამაში"]),
       ]),
     ]);
   }
@@ -327,12 +330,19 @@
       siteHead(),
       el("div", { class: "wrap" }, [
         el("section", { class: "hero" }, [
-          el("p", { class: "eyebrow", text: "I და II წიგნი" }),
-          el("h1", { text: "სავარჯიშოები" }),
-          el("p", { class: "lede", text: "აირჩიე თემა, გახსენი ფურცელი ან ითამაშე. არდადეგებზე მთელი სემესტრი ერთ თამაშში გაიმეორე." }),
-          el("div", { class: "hero-actions" }, [
-            el("a", { class: "play-now", href: "ardegebi.html" }, ["თამაშის დაწყება"]),
-            el("a", { class: "ghost", href: "prezentacia-intro.html" }, ["60 სავარჯიშო დაფაზე"]),
+          el("div", { class: "hero-copy" }, [
+            el("p", { class: "eyebrow", text: "I და II წიგნი" }),
+            el("h1", { text: "სავარჯიშოები" }),
+            el("p", { class: "lede", text: "აირჩიე თემა, გახსენი ფურცელი ან ითამაშე. არდადეგებზე მთელი სემესტრი ერთ თამაშში გაიმეორე." }),
+            el("div", { class: "hero-actions" }, [
+              el("a", { class: "play-now", href: "ardegebi.html" }, ["თამაშის დაწყება"]),
+              el("a", { class: "ghost", href: "prezentacia-intro.html" }, ["60 სავარჯიშო დაფაზე"]),
+            ]),
+          ]),
+          el("a", { class: "hero-game", href: "ardegebi.html" }, [
+            el("small", { text: "არდადეგები" }),
+            el("strong", { text: "ზამთრის რუკა" }),
+            el("span", { text: "11 ნაწილი · 44 ვარსკვლავი" }),
           ]),
         ]),
         el("div", { class: "tool-grid" }, [
