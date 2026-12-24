@@ -190,8 +190,8 @@
       ]),
       el("section", { class: "card" }, [
         el("p", { class: "kicker", text: "ზამთრის რუკა" }),
-        el("h1", { text: "შედი თამაშში" }),
-        el("p", { class: "lead", text: "ჩაწერე შენი სახელი და გვარი. მერე დაიწყე თამაში." }),
+        el("h1", { text: "თამაშის დაწყება" }),
+        el("p", { class: "lead", text: "თამაშის დასაწყებად ჩაწერე შენი სახელი და გვარი." }),
         el("label", { class: "field" }, ["სახელი", first]),
         el("label", { class: "field" }, ["გვარი", last]),
         error,
@@ -227,7 +227,7 @@
       el("section", { class: "card" }, [
         el("p", { class: "kicker", text: "ზამთრის რუკა" }),
         el("h1", { text: "გამარჯობა, " + who.first }),
-        el("p", { class: "lead", text: who.first + " " + who.last + ". 11 სადგური. თითოზე 4 კითხვა. გაიმეორე პირველი სემესტრი და აიღე ვარსკვლავები." }),
+        el("p", { class: "lead", text: who.first + " " + who.last + ". 11 ნაწილი. თითოზე 4 კითხვა. გაიმეორე პირველი სემესტრი და აიღე ვარსკვლავები." }),
         el("button", { class: "big", type: "button", text: started ? "რუკის გაგრძელება" : "თამაშის დაწყება", onclick: renderMap }),
         started ? el("button", { class: "ghost", type: "button", text: "თავიდან დაწყება", onclick: () => { save({}); renderStart(); } }) : null,
         el("button", { class: "ghost", type: "button", text: "სხვა მოსწავლე", onclick: () => { sync.clearPlayer(); renderLogin(); } }),
