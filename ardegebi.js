@@ -189,7 +189,7 @@
         el("a", { href: "index.html" }, ["საიტზე დაბრუნება"]),
       ]),
       el("section", { class: "card" }, [
-        el("p", { class: "kicker", text: "ზამთრის რუკა" }),
+        el("p", { class: "kicker", text: "არდადეგები" }),
         el("h1", { text: "თამაშის დაწყება" }),
         el("p", { class: "lead", text: "თამაშის დასაწყებად ჩაწერე შენი სახელი და გვარი." }),
         el("label", { class: "field" }, ["სახელი", first]),
@@ -225,7 +225,7 @@
     root.replaceChildren(el("div", { class: "shell" }, [
       topBar(state),
       el("section", { class: "card" }, [
-        el("p", { class: "kicker", text: "ზამთრის რუკა" }),
+        el("p", { class: "kicker", text: "არდადეგები" }),
         el("h1", { text: "გამარჯობა, " + who.first }),
         el("p", { class: "lead", text: who.first + " " + who.last + ". 11 ნაწილი. თითოზე 4 კითხვა. გაიმეორე პირველი სემესტრი და აიღე ვარსკვლავები." }),
         el("button", { class: "big", type: "button", text: started ? "რუკის გაგრძელება" : "თამაშის დაწყება", onclick: renderMap }),

@@ -340,8 +340,7 @@
             ]),
           ]),
           el("a", { class: "hero-game", href: "ardegebi.html" }, [
-            el("small", { text: "არდადეგები" }),
-            el("strong", { text: "ზამთრის რუკა" }),
+            el("strong", { text: "არდადეგები" }),
             el("span", { text: "11 ნაწილი · 44 ვარსკვლავი" }),
           ]),
         ]),
