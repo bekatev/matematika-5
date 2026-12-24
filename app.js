@@ -282,6 +282,15 @@
     ]);
   }
 
+  function siteHead() {
+    return el("header", { class: "site-head noprint" }, [
+      el("div", { class: "site-head-inner" }, [
+        el("a", { class: "brand-link", href: "#/" }, ["მათემატიკა · V კლასი"]),
+        el("a", { class: "holiday-link", href: "ardegebi.html" }, ["არდადეგების თამაში"]),
+      ]),
+    ]);
+  }
+
   function cardsFor(groups) {
     return groups.map((group) => {
       const easy = find(group.para, "easy");
@@ -303,10 +312,10 @@
   function renderHome() {
     document.title = "სავარჯიშოები · მათემატიკა";
     const book1 = [
-      { para: "10", eyebrow: "I წიგნი · §10 · მათ.V.6" },
-      { para: "11", eyebrow: "I წიგნი · §11 · მათ.V.5" },
-      { para: "12", eyebrow: "I წიგნი · §12 · მათ.V.6" },
-      { para: "13", eyebrow: "I წიგნი · §13 · მათ.V.1" },
+      { para: "10", eyebrow: "I წიგნი · §10" },
+      { para: "11", eyebrow: "I წიგნი · §11" },
+      { para: "12", eyebrow: "I წიგნი · §12" },
+      { para: "13", eyebrow: "I წიგნი · §13" },
     ];
     const book2 = [
       { para: "1", eyebrow: "II წიგნი · §1" },
@@ -314,41 +323,39 @@
       { para: "3", eyebrow: "II წიგნი · §3" },
     ];
 
-    app.replaceChildren(el("div", { class: "wrap" }, [
-      el("p", { class: "eyebrow", text: "მათემატიკა · I და II წიგნი" }),
-      el("h1", { text: "სავარჯიშოები" }),
-      el("p", { class: "lede", text: "თითო გვერდზე თითო სავარჯიშოა. ინსტრუქცია ერთი მოკლე წინადადებაა. ფურცელი საიტიდანვე იბეჭდება." }),
-      el("p", { class: "lede", text: "პირველ ფურცელზე მოსწავლე პირდაპირ აკეთებს ნაბიჯს. მეორეზე შედეგი უკვე წერია და რიცხვამდე ორი ან სამი ნაბიჯით უნდა დაბრუნდეს. რთული ამოცანები ორ სიადაა: მესამე და მესამე+." }),
-      el("p", { class: "hint" }, [
-        "დაფის სავარჯიშოები: ",
-        el("a", { href: "prezentacia-intro.html" }, ["60 სავარჯიშო დაფაზე"]),
-      ]),
-      el("h2", { text: "I წიგნი" }),
-      el("p", { class: "hint" }, [
-        "§13-ის პრეზენტაცია: ",
-        el("a", { href: "prezentacia-13.html" }, ["ხარისხი და რიცხვების ჩაწერა"]),
-      ]),
-      el("p", { class: "hint" }, [
-        "დამოუკიდებელი სამუშაო: ",
-        el("a", { href: "damoukidebeli-2.html" }, ["გამოსახულება, დამოკიდებულება, განტოლება, ხარისხი"]),
-      ]),
-      el("div", { class: "cards" }, cardsFor(book1)),
-      el("h2", { text: "II წიგნი" }),
-      el("p", { class: "hint" }, [
-        "პრეზენტაციები: ",
-        el("a", { href: "prezentacia-II-1.html" }, ["§1 ჯერადი"]),
-        " · ",
-        el("a", { href: "prezentacia-II-2.html" }, ["§2 მარტივი"]),
-        " · ",
-        el("a", { href: "prezentacia-II-3.html" }, ["§3 წრეწირი"]),
-      ]),
-      el("div", { class: "cards" }, [introCard(), homeworkCard()]),
-      el("p", { class: "hint" }, [
-        "დაფის სავარჯიშოები: ",
-        el("a", { href: "prezentacia-intro.html" }, ["60 სავარჯიშო დაფაზე"]),
-      ]),
-      el("div", { class: "cards" }, cardsFor(book2)),
-    ]));
+    app.replaceChildren(
+      siteHead(),
+      el("div", { class: "wrap" }, [
+        el("section", { class: "hero" }, [
+          el("p", { class: "eyebrow", text: "I და II წიგნი" }),
+          el("h1", { text: "სავარჯიშოები" }),
+          el("p", { class: "lede", text: "აირჩიე თემა, გახსენი ფურცელი ან ითამაშე. არდადეგებზე მთელი სემესტრი ერთ თამაშში გაიმეორე." }),
+          el("div", { class: "hero-actions" }, [
+            el("a", { class: "play-now", href: "ardegebi.html" }, ["თამაშის დაწყება"]),
+            el("a", { class: "ghost", href: "prezentacia-intro.html" }, ["60 სავარჯიშო დაფაზე"]),
+          ]),
+        ]),
+        el("div", { class: "tool-grid" }, [
+          el("a", { href: "prezentacia-13.html" }, [el("b", { text: "§13 პრეზენტაცია" }), el("span", { text: "ხარისხი და ჩაწერა" })]),
+          el("a", { href: "damoukidebeli-2.html" }, [el("b", { text: "დამოუკიდებელი" }), el("span", { text: "ოთხი თემა ერთად" })]),
+          el("a", { href: "prezentacia-II-1.html" }, [el("b", { text: "II წიგნი · §1" }), el("span", { text: "ჯერადი და გამყოფი" })]),
+          el("a", { href: "shedegebi.html" }, [el("b", { text: "შედეგები" }), el("span", { text: "ვინ რამდენი აიღო" })]),
+        ]),
+        el("h2", { class: "book-title", text: "I წიგნი" }),
+        el("div", { class: "cards two-col" }, cardsFor(book1)),
+        el("h2", { class: "book-title", text: "II წიგნი" }),
+        el("div", { class: "cards two-col" }, [introCard(), homeworkCard()]),
+        el("p", { class: "hint" }, [
+          "პრეზენტაციები: ",
+          el("a", { href: "prezentacia-II-1.html" }, ["§1 ჯერადი"]),
+          " · ",
+          el("a", { href: "prezentacia-II-2.html" }, ["§2 მარტივი"]),
+          " · ",
+          el("a", { href: "prezentacia-II-3.html" }, ["§3 წრეწირი"]),
+        ]),
+        el("div", { class: "cards two-col" }, cardsFor(book2)),
+      ])
+    );
   }
 
   function clockLabel(total) {
@@ -363,19 +370,23 @@
 
   function gameRow(para) {
     const games = (window.GAME_LIST || []).filter((game) => game.para === para);
+    if (!games.length) return null;
     const plain = games.filter((game) => !game.timed);
     const timed = games.filter((game) => game.timed);
-    const rows = [
-      el("div", { class: "row" }, [
+    const rows = [];
+    if (plain.length) {
+      rows.push(el("div", { class: "row" }, [
         el("span", { class: "tag play", text: "თამაში" }),
-      ].concat(gameButtons(plain))),
-    ];
+      ].concat(gameButtons(plain))));
+    }
     if (timed.length) {
       rows.push(el("div", { class: "row" }, [
         el("span", { class: "tag play", text: clockLabel(timed[0].seconds) }),
       ].concat(gameButtons(timed))));
     }
-    return el("div", {}, rows);
+    return el("details", { class: "games-fold" }, [
+      el("summary", { text: "თამაშები · " + games.length }),
+    ].concat(rows));
   }
 
   function introCard() {
