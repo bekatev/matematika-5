@@ -91,13 +91,27 @@
   async function sendRemote(row) {
     const url = sheetUrl();
     if (!url) return false;
-    const response = await fetch(url, {
-      method: "POST",
-      redirect: "follow",
-      headers: { "Content-Type": "text/plain" },
-      body: JSON.stringify(row),
-    });
-    return response.ok;
+    const body = JSON.stringify(row);
+    try {
+      const response = await fetch(url, {
+        method: "POST",
+        redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: body,
+      });
+      if (response.ok) return true;
+    } catch (err) {}
+    try {
+      await fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: body,
+      });
+      return true;
+    } catch (err) {
+      return false;
+    }
   }
 
   async function record(who, state, stations) {
