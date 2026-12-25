@@ -289,7 +289,7 @@
           el("span", { class: "brand-mark", text: "V" }),
           "მათემატიკა · V კლასი",
         ]),
-        el("a", { class: "holiday-link", href: "ardegebi.html" }, ["თამაში"]),
+        el("a", { class: "holiday-link", href: "winter-holidays/" }, ["თამაში"]),
       ]),
     ]);
   }
@@ -335,11 +335,11 @@
             el("h1", { text: "სავარჯიშოები" }),
             el("p", { class: "lede", text: "აირჩიე თემა, გახსენი ფურცელი ან ითამაშე. არდადეგებზე მთელი სემესტრი ერთ თამაშში გაიმეორე." }),
             el("div", { class: "hero-actions" }, [
-              el("a", { class: "play-now", href: "ardegebi.html" }, ["თამაშის დაწყება"]),
+              el("a", { class: "play-now", href: "winter-holidays/" }, ["თამაშის დაწყება"]),
               el("a", { class: "ghost", href: "prezentacia-intro.html" }, ["60 სავარჯიშო დაფაზე"]),
             ]),
           ]),
-          el("a", { class: "hero-game", href: "ardegebi.html" }, [
+          el("a", { class: "hero-game", href: "winter-holidays/" }, [
             el("strong", { text: "არდადეგები" }),
             el("span", { text: "11 ნაწილი · 44 ვარსკვლავი" }),
           ]),

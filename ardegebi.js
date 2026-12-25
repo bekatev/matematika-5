@@ -2,6 +2,15 @@
   const root = document.getElementById("game");
   const sync = window.ArdegebiSync;
 
+  function siteHome() {
+    const path = location.pathname;
+    if (location.hostname.endsWith("github.io") && path.indexOf("/matematika-5") === -1) {
+      return "https://bekatev.github.io/matematika-5/";
+    }
+    if (/\/(winter-holidays|ardegebi)\/?$/.test(path)) return "../index.html";
+    return "index.html";
+  }
+
   const stations = [
     {
       id: "nat",
@@ -175,7 +184,7 @@
 
   function topBar(state) {
     return el("div", { class: "top" }, [
-      el("a", { href: "index.html" }, ["საიტზე დაბრუნება"]),
+      el("a", { href: siteHome() }, ["საიტზე დაბრუნება"]),
       el("div", { class: "stars-pill", text: "★ " + starsOf(state) + " / " + (stations.length * 4) }),
     ]);
   }
@@ -186,7 +195,7 @@
     const error = el("p", { class: "form-error" });
     root.replaceChildren(el("div", { class: "shell" }, [
       el("div", { class: "top" }, [
-        el("a", { href: "index.html" }, ["საიტზე დაბრუნება"]),
+        el("a", { href: siteHome() }, ["საიტზე დაბრუნება"]),
       ]),
       el("section", { class: "card" }, [
         el("p", { class: "kicker", text: "არდადეგები" }),
